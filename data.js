@@ -69,10 +69,9 @@
       "meaning": "你好",
       "usage_note": "最基本的打招呼用语。侬相当于普通话的“你”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p01.m4a",
-        "slow_path": "audio/phrases/p01_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p01.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -119,10 +118,9 @@
       "meaning": "你好吗？",
       "usage_note": "句末的伐用于一般疑问句，类似普通话的“吗”。词典也写作𠲎。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p02.m4a",
-        "slow_path": "audio/phrases/p02_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p02.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -168,10 +166,9 @@
       "meaning": "我很好",
       "usage_note": "用来回答“侬好伐？”蛮在这里表示“很、挺”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p03.m4a",
-        "slow_path": "audio/phrases/p03_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p03.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -232,10 +229,9 @@
       "meaning": "吃饭了吗？（也用作日常问候）",
       "usage_note": "熟悉的人之间可作为日常问候。句末的伐也写作𠲎。助词“了”在这里标阳入本调，词典也记有轻声 leq0。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p04.m4a",
-        "slow_path": "audio/phrases/p04_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p04.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -280,10 +276,9 @@
       "meaning": "再见",
       "usage_note": "上海话常用的告别语，相当于普通话的“再见”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p05.m4a",
-        "slow_path": "audio/phrases/p05_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p05.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -334,10 +329,9 @@
       "meaning": "谢谢你",
       "usage_note": "表示感谢。口语中也常把第二个“谢”读作 ya。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p06.m4a",
-        "slow_path": "audio/phrases/p06_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p06.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -384,10 +378,9 @@
       "meaning": "不用客气",
       "usage_note": "对方道谢时的回答。覅表示“不要”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p07.m4a",
-        "slow_path": "audio/phrases/p07_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p07.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -436,10 +429,9 @@
       "meaning": "对不起；劳驾",
       "usage_note": "用于道歉，也可用于请别人让路或引起注意。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p08.m4a",
-        "slow_path": "audio/phrases/p08_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p08.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -494,10 +486,9 @@
       "meaning": "没关系",
       "usage_note": "用于回应对方的道歉，表示“没关系”。呒没相当于普通话的“没有”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p09.m4a",
-        "slow_path": "audio/phrases/p09_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p09.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -551,10 +542,9 @@
       "meaning": "我不知道",
       "usage_note": "勿相当于普通话的“不”，晓得相当于“知道”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p10.m4a",
-        "slow_path": "audio/phrases/p10_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p10.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -623,10 +613,9 @@
       "meaning": "你叫什么名字？",
       "usage_note": "询问对方姓名。句末的“啊”是语气词，读轻声。Wikivoyage 也收录了不带“啊”的说法“侬叫啥名字？”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p11.m4a",
-        "slow_path": "audio/phrases/p11_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p11.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -667,10 +656,9 @@
       "meaning": "我叫……",
       "usage_note": "用来介绍自己，后面接自己的名字，例如“我叫小王”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p12.m4a",
-        "slow_path": "audio/phrases/p12_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p12.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -758,10 +746,9 @@
       "meaning": "你会说上海话吗？",
       "usage_note": "询问对方会不会说上海话。“讲得来”表示“会说、说得来”。上海闲话就是上海话。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p13.m4a",
-        "slow_path": "audio/phrases/p13_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p13.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -816,10 +803,9 @@
       "meaning": "我不懂。",
       "usage_note": "表示听不懂。阿拉通常表示“我们”，但也可以用来指“我”，这里就是“我”的意思；说“我勿懂”也可以。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p14.m4a",
-        "slow_path": "audio/phrases/p14_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p14.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -872,10 +858,9 @@
       "meaning": "怎么读？",
       "usage_note": "请对方告诉你某个字或词怎么读。哪能相当于普通话的“怎么”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p15.m4a",
-        "slow_path": "audio/phrases/p15_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p15.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -914,10 +899,9 @@
       "meaning": "多少钱？",
       "usage_note": "买东西时询问价格。几钿相当于普通话的“多少钱”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p16.m4a",
-        "slow_path": "audio/phrases/p16_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p16.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -958,10 +942,9 @@
       "meaning": "我要……",
       "usage_note": "点菜或买东西时使用，后面接想要的东西，例如“我要一杯茶”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p17.m4a",
-        "slow_path": "audio/phrases/p17_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p17.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1007,10 +990,9 @@
       "meaning": "太贵了。",
       "usage_note": "觉得价格太高时说。忒相当于普通话的“太”，勒在这里相当于句末的“了”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p18.m4a",
-        "slow_path": "audio/phrases/p18_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p18.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1099,10 +1081,9 @@
       "meaning": "麻烦你给我看看菜单。",
       "usage_note": "在饭店请服务员拿菜单时的礼貌说法。畀表示“给”，看看表示“看一看”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p19.m4a",
-        "slow_path": "audio/phrases/p19_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p19.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1157,10 +1138,9 @@
       "meaning": "结账，谢谢。",
       "usage_note": "吃完饭或购物后请对方结账。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p20.m4a",
-        "slow_path": "audio/phrases/p20_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p20.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1200,10 +1180,9 @@
       "meaning": "请问",
       "usage_note": "向陌生人问路或打听事情前的礼貌用语。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p21.m4a",
-        "slow_path": "audio/phrases/p21_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p21.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1284,10 +1263,9 @@
       "meaning": "洗手间在哪里？",
       "usage_note": "询问洗手间在哪里。汏手间是洗手间，辣辣表示“在”，何里垯表示“哪里”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p22.m4a",
-        "slow_path": "audio/phrases/p22_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p22.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1347,10 +1325,9 @@
       "meaning": "我怎么去……？",
       "usage_note": "问路时使用，后面接要去的地方，例如“我哪能去外滩？”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p23.m4a",
-        "slow_path": "audio/phrases/p23_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p23.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1397,10 +1374,9 @@
       "meaning": "一直走",
       "usage_note": "别人指路时常用，表示沿着这条路一直往前走。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p24.m4a",
-        "slow_path": "audio/phrases/p24_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p24.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1468,10 +1444,9 @@
       "meaning": "我迷路了。",
       "usage_note": "迷路时说，意思是不认识路。认得相当于“认识”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p25.m4a",
-        "slow_path": "audio/phrases/p25_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p25.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1534,10 +1509,9 @@
       "meaning": "现在几点了？",
       "usage_note": "询问现在的时间。几点钟相当于“几点”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p26.m4a",
-        "slow_path": "audio/phrases/p26_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p26.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1608,10 +1582,9 @@
       "meaning": "你住在哪里？",
       "usage_note": "询问对方住在哪里。辣在这里表示“在”，啥地方表示“哪里”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p27.m4a",
-        "slow_path": "audio/phrases/p27_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p27.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1674,10 +1647,9 @@
       "meaning": "我需要你帮忙。",
       "usage_note": "需要别人帮助时说。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p28.m4a",
-        "slow_path": "audio/phrases/p28_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p28.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1732,10 +1704,9 @@
       "meaning": "你坐一会儿。",
       "usage_note": "请客人坐下稍等时说。一歇表示“一会儿”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p29.m4a",
-        "slow_path": "audio/phrases/p29_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p29.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1788,10 +1759,9 @@
       "meaning": "我先走了。",
       "usage_note": "告别时说，表示自己先走了。跑在上海话里可以表示“走”。",
       "audio": {
-        "status": "placeholder",
-        "normal_path": "audio/phrases/p30.m4a",
-        "slow_path": "audio/phrases/p30_slow.m4a",
-        "label": "音频待录制"
+        "status": "ready",
+        "normal_path": "audio/phrases/p30.mp3",
+        "label": "AI 合成语音"
       },
       "verification": {
         "status": "verified",
@@ -1933,6 +1903,30 @@
           ],
           "answer": 0,
           "explain": "b、d、g 是浊音，普通话里没有对应的声母。"
+        },
+        {
+          "listen": "audio/lessons/ngu6.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "我 ngu6",
+            "低 ti1",
+            "谢谢 zhia6 zhia6",
+            "再会 tse1 we6"
+          ],
+          "answer": 0,
+          "explain": "听到的是“我 ngu6”，开头是舌根鼻音 ng。"
+        },
+        {
+          "listen": "audio/lessons/zhia.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "低 ti1",
+            "谢谢 zhia6 zhia6",
+            "我 ngu6",
+            "侬好 non6 hau5"
+          ],
+          "answer": 1,
+          "explain": "听到的是“谢谢 zhia6 zhia6”。"
         }
       ]
     },
@@ -2093,6 +2087,30 @@
           ],
           "answer": 1,
           "explain": "中派、新派上海话有五个声调：阴平、阴去、阳去、阴入、阳入。"
+        },
+        {
+          "listen": "audio/lessons/tiq7.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "低 ti1",
+            "底 ti5",
+            "跌 tiq7",
+            "地 di6"
+          ],
+          "answer": 2,
+          "explain": "听到的是“跌 tiq7”，阴入，短促收住。"
+        },
+        {
+          "listen": "audio/lessons/diq8.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "碟 diq8",
+            "底 ti5",
+            "低 ti1",
+            "地 di6"
+          ],
+          "answer": 0,
+          "explain": "听到的是“碟 diq8”，阳入。"
         }
       ]
     },
@@ -2223,6 +2241,30 @@
           ],
           "answer": 0,
           "explain": "浊音声母加喉塞音尾，就是阳入 8。"
+        },
+        {
+          "listen": "audio/lessons/paq7.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "地 di6",
+            "百 paq7",
+            "低 ti1",
+            "拔 baq8"
+          ],
+          "answer": 1,
+          "explain": "听到的是“百 paq7”，清声母，阴入。"
+        },
+        {
+          "listen": "audio/lessons/baq8.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "百 paq7",
+            "低 ti1",
+            "拔 baq8",
+            "地 di6"
+          ],
+          "answer": 2,
+          "explain": "听到的是“拔 baq8”，浊声母，阳入。"
         }
       ]
     },
@@ -2319,6 +2361,30 @@
           ],
           "answer": 0,
           "explain": "普通话没有入声，这是上海话需要特别练习的地方。"
+        },
+        {
+          "listen": "audio/lessons/tiq7.mp3",
+          "prompt": "听一听，听到的是入声字吗？选出听到的字。",
+          "options": [
+            "跌 tiq7",
+            "低 ti1",
+            "底 ti5",
+            "地 di6"
+          ],
+          "answer": 0,
+          "explain": "听到的是“跌 tiq7”，入声，短促收住。"
+        },
+        {
+          "listen": "audio/lessons/di1.mp3",
+          "prompt": "听一听，听到的是哪个例字？",
+          "options": [
+            "跌 tiq7",
+            "碟 diq8",
+            "低 ti1",
+            "拔 baq8"
+          ],
+          "answer": 2,
+          "explain": "听到的是“低 ti1”，阴平，不是入声。"
         }
       ]
     },
@@ -2429,6 +2495,30 @@
           ],
           "answer": 0,
           "explain": "上海话连读变调很普遍，单字调和连读音高不同是正常的。"
+        },
+        {
+          "listen": "audio/lessons/tsewe.mp3",
+          "prompt": "听一听，听到的是哪个词？",
+          "options": [
+            "侬好 non6 hau5",
+            "再会 tse1 we6",
+            "谢谢 zhia6 zhia6",
+            "我 ngu6"
+          ],
+          "answer": 1,
+          "explain": "听到的是“再会 tse1 we6”。"
+        },
+        {
+          "listen": "audio/lessons/nonhau.mp3",
+          "prompt": "听一听，听到的是哪个词？",
+          "options": [
+            "再会 tse1 we6",
+            "谢谢 zhia6 zhia6",
+            "侬好 non6 hau5",
+            "低 ti1"
+          ],
+          "answer": 2,
+          "explain": "听到的是“侬好 non6 hau5”。"
         }
       ]
     },
@@ -2522,10 +2612,51 @@
           ],
           "answer": 0,
           "explain": "0 表示轻声，例如疑问语气词“伐 va0”。"
+        },
+        {
+          "listen": "audio/phrases/p01.mp3",
+          "prompt": "听一听，听到的是哪一句？",
+          "options": [
+            "再会",
+            "侬好",
+            "谢谢侬",
+            "对勿起"
+          ],
+          "answer": 1,
+          "explain": "听到的是“侬好 non6 hau5”。"
+        },
+        {
+          "listen": "audio/phrases/p06.mp3",
+          "prompt": "听一听，听到的是哪一句？",
+          "options": [
+            "侬好",
+            "再会",
+            "覅客气",
+            "谢谢侬"
+          ],
+          "answer": 3,
+          "explain": "听到的是“谢谢侬 zhia6 zhia6 non6”。"
+        },
+        {
+          "listen": "audio/phrases/p05.mp3",
+          "prompt": "听一听，听到的是哪一句？",
+          "options": [
+            "再会",
+            "侬好",
+            "请问",
+            "几钿？"
+          ],
+          "answer": 0,
+          "explain": "听到的是“再会 tse1 we6”。"
         }
       ]
     }
-  ]
+  ],
+  "audio_credit": {
+    "label": "AI 合成语音",
+    "source": "CjangCjengh Shanghainese TTS",
+    "license": "non-commercial"
+  }
 };
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
   else root.SH_DATA = DATA;

@@ -68,9 +68,42 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1800);
   }
-  function audioBtn(kind) {
+  const LESSON_AUDIO = {
+    "低": "audio/lessons/di1.mp3",
+    "底": "audio/lessons/ti5.mp3",
+    "地": "audio/lessons/di6.mp3",
+    "跌": "audio/lessons/tiq7.mp3",
+    "碟": "audio/lessons/diq8.mp3",
+    "百": "audio/lessons/paq7.mp3",
+    "拔": "audio/lessons/baq8.mp3",
+    "我": "audio/lessons/ngu6.mp3",
+    "谢谢": "audio/lessons/zhia.mp3",
+    "再会": "audio/lessons/tsewe.mp3",
+    "侬好": "audio/lessons/nonhau.mp3",
+    "客气": "audio/lessons/khaqchi.mp3",
+    "饭": "audio/lessons/ve6.mp3"
+  };
+  let player = null;
+  function playClip(src, slow) {
+    if (!src) { toast("这段音频暂时无法播放"); return; }
+    if (player) { try { player.pause(); } catch (e) { /* ignore */ } player = null; }
+    const a = new Audio(src);
+    a.preload = "auto";
+    a.preservesPitch = true;
+    a.webkitPreservesPitch = true;
+    a.mozPreservesPitch = true;
+    a.playbackRate = slow ? 0.7 : 1;
+    player = a;
+    window.SH_LAST_AUDIO = { src: src, slow: !!slow, rate: a.playbackRate };
+    const started = a.play();
+    if (started && started.catch) started.catch(function () { toast("无法播放音频"); });
+  }
+  function audioBtn(kind, src) {
     const label = kind === "slow" ? "慢速播放" : "播放发音";
-    return '<button type="button" class="audio-btn" data-action="audio"><span>🔈 ' + label + '</span><span class="lbl">音频待录制</span></button>';
+    return '<button type="button" class="audio-btn" data-action="audio" data-src="' + esc(src) + '" data-speed="' + kind + '"><span>🔈 ' + label + '</span><span class="lbl">AI 合成语音</span></button>';
+  }
+  function audioMini(src, label) {
+    return '<button type="button" class="audio-mini" data-action="audio" data-src="' + esc(src) + '" data-speed="normal" aria-label="' + esc(label || "播放发音") + '，AI 合成语音">🔈<br>播放</button>';
   }
   function confirmDialog(text, okLabel, onOk) {
     modalEl.innerHTML = '<div class="dialog" role="dialog" aria-modal="true"><h3>' + esc(text) + '</h3><div class="actions">' +
@@ -181,10 +214,10 @@
     if (l.examples) {
       body += '<div class="label">例字</div><div class="list">' + l.examples.map((e) =>
         '<div class="ex-row"><span class="c">' + esc(e[0]) + '</span><span><span class="rom">' + esc(e[1]) + '</span><br><span class="small muted">' + esc(e[2]) + "</span></span>" +
-        '<button type="button" class="audio-mini" data-action="audio" aria-label="播放发音，音频待录制">🔈<br>音频待录制</button></div>').join("") + "</div>";
+        audioMini(LESSON_AUDIO[e[0]], "播放" + e[0]) + "</div>").join("") + "</div>";
     }
     body += '<div class="tip"><div class="label">和普通话的区别</div><p>' + esc(l.tip) + "</p></div>";
-    body += '<p class="small muted">文字练习（音频待录制）：录音完成前，练习使用文字题目。</p>';
+    body += '<p class="small muted">发音为 AI 合成语音，仅供学习参考。练习包含文字题和听力题。</p>';
     return '<main class="screen has-bottom">' + topbar(l.title) + body + "</main>" +
       bottom('<button type="button" class="btn primary" data-action="start-drill" data-lesson="' + l.id + '">开始练习</button>');
   }
@@ -212,9 +245,9 @@
     return '<main class="screen' + (answered ? " has-bottom" : "") + '">' +
       '<div class="topbar"><button type="button" class="back" data-action="exit-drill">退出</button><div class="title">第 ' + (d.index + 1) + "/" + n + ' 题</div><div class="spacer"></div></div>' +
       '<div class="progress" aria-hidden="true"><span style="width:' + ((d.index + (answered ? 1 : 0)) / n * 100) + '%"></span></div>' +
-      '<div style="margin-top:14px"><span class="q-label">文字练习（音频待录制）</span></div>' +
+      '<div style="margin-top:14px"><span class="q-label">' + (q.listen ? "听力题 · AI 合成语音" : "文字练习") + "</span></div>" +
       '<div class="q-prompt">' + esc(q.prompt) + "</div>" +
-      (q.show ? '<div class="q-show">' + esc(q.show) + "</div>" : "") +
+      (q.listen ? '<div class="listen-box"><button type="button" class="audio-btn listen-play" data-action="audio" data-src="' + esc(q.listen) + '" data-speed="normal"><span>🔈 播放题目</span><span class="lbl">AI 合成语音</span></button><button type="button" class="audio-btn" data-action="audio" data-src="' + esc(q.listen) + '" data-speed="slow"><span>🔈 慢速播放</span><span class="lbl">AI 合成语音</span></button></div>' : (q.show ? '<div class="q-show">' + esc(q.show) + "</div>" : "")) +
       '<div class="options">' + q.options.map((o, i) => {
         let cls = "";
         if (answered) {
@@ -277,14 +310,14 @@
     }).join("");
     const sandhi = p.sandhi_pitch
       ? "<p>连读音高：<strong>" + p.sandhi_pitch.join("–") + "</strong></p><p class=\"small muted\">连起来说时，声调会和单字调不同。</p>"
-      : '<p class="muted">连读音频待录制</p><p class="small muted">连起来说时声调会变化，这里标注的是单字调。</p>';
+      : '<p class="muted">暂无单独的连读标注</p><p class="small muted">连起来说时声调会变化，这里标注的是单字调。可播放上方的 AI 合成语音听整句。</p>';
     const card = state.cards[id];
     return '<main class="screen has-bottom' + pinyinClass() + '">' + topbar(p.theme + " · " + pos + "/" + tp.length) +
       '<div class="card phrase-hero pinyin-host"><div class="big' + (long ? " long" : "") + '">' + esc(p.characters) + "</div>" +
       '<div class="pinyin-block"><div class="rom">' + esc(p.romanization) + '</div><div><span class="tag">标注：单字调</span></div>' +
       '<div class="syllables">' + syl + "</div></div>" +
       '<details class="fold pinyin-block" style="text-align:left"><summary>连读变调</summary><div class="fold-body">' + sandhi + "</div></details>" +
-      '<div class="audio-row">' + audioBtn("normal") + audioBtn("slow") + "</div></div>" +
+      '<div class="audio-row">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div><p class="small muted audio-note">AI 合成语音</p></div>' +
       '<div class="card"><div class="label" style="margin-top:0">普通话意思</div><div class="meaning">' + esc(p.meaning) + "</div>" +
       '<div class="label">使用提示</div><p>' + esc(p.usage_note) + "</p>" +
       '<button type="button" class="link" data-action="tone-help">查看声调说明 ›</button>' +
@@ -396,7 +429,7 @@
         (state.settings.showPinyin ? '<div class="rom" style="font-size:20px">' + esc(p.romanization) + "</div>" : "") +
         (dir === "sh-to-zh" ? '<div class="meaning" style="margin-top:6px">' + esc(p.meaning) + "</div>" : "") +
         '<p class="small muted" style="margin-top:8px">' + esc(p.usage_note) + "</p>" +
-        '<div class="audio-row" style="width:100%">' + audioBtn("normal") + "</div>" +
+        '<div class="audio-row" style="width:100%">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div><p class="small muted">AI 合成语音</p>' +
         (card ? '<div class="small muted">第' + card.box + "盒" + (card.box >= 5 ? " · 已掌握" : "") + "</div>" : "");
     }
     let actions;
@@ -452,6 +485,7 @@
       '<button type="button" class="setting-row" data-action="pinyin-help"><span>拼音说明</span><span class="chev">›</span></button>' +
       '<button type="button" class="setting-row" data-action="reset" style="color:var(--bad)"><span>重置学习进度</span><span class="chev">›</span></button>' +
       "</div>" +
+      '<h2>音频说明</h2><p class="small muted">本应用的发音是 AI 合成语音，由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，不是真人录音。该模型及其衍生物仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。合成读音可能和课程标注不完全一致，请以可靠的上海话录音或母语者发音为准。</p>' +
       '<p class="small muted" style="margin-top:14px">学习进度只保存在本机浏览器中，不需要账号，也不会上传。</p>' +
       '<div class="footer">Judy Builds Apps</div></main>' + tabs("me");
   }
@@ -538,7 +572,11 @@
     }
 
     switch (ds.action) {
-      case "audio": toast("音频待录制"); break;
+      case "audio": {
+        const btn = ev.target.closest("[data-src]");
+        playClip(btn && btn.getAttribute("data-src"), btn && btn.getAttribute("data-speed") === "slow");
+        break;
+      }
       case "start":
         state.onboarded = true; save(); stack = []; view = { name: "home" }; render(); break;
       case "back":

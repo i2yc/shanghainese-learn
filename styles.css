@@ -150,7 +150,7 @@ details.fold[open] summary::after { content: "⌃"; }
 details.fold .fold-body { padding: 0 14px 12px; }
 
 .audio-row { display: flex; gap: 10px; margin: 12px 0; }
-.audio-btn { flex: 1; min-height: 56px; border-radius: 14px; border: 1.5px dashed #d6cabb; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; }
+.audio-btn { flex: 1; min-height: 56px; border-radius: 14px; border: 1.5px solid #e2b7ad; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent, #b8402f); font-weight: 600; }
 .audio-btn .lbl { font-size: 12px; font-weight: 500; }
 .label { font-size: 14px; color: var(--muted); font-weight: 650; margin-top: 14px; }
 .meaning { font-size: 21px; font-weight: 700; }
@@ -167,7 +167,7 @@ table.tbl tr:last-child td { border-bottom: 0; }
 .ex-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); min-height: 60px; }
 .ex-row:last-child { border-bottom: 0; }
 .ex-row .c { font-size: 26px; font-weight: 750; min-width: 64px; }
-.audio-mini { margin-left: auto; min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px dashed #d6cabb; background: #fff; color: var(--muted); font-size: 13px; padding: 4px 8px; }
+.audio-mini { margin-left: auto; min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px solid #e2b7ad; background: #fff; color: #b8402f; font-size: 13px; padding: 4px 8px; }
 
 .q-label { display: inline-block; font-size: 13px; font-weight: 650; color: var(--teal); background: var(--teal-soft); padding: 3px 10px; border-radius: 999px; }
 .q-prompt { font-size: 21px; font-weight: 700; margin: 12px 0 6px; }
@@ -239,3 +239,6 @@ table.tbl tr:last-child td { border-bottom: 0; }
 .dialog h3 { font-size: 19px; margin-bottom: 8px; }
 .dialog .actions { display: flex; gap: 10px; margin-top: 18px; }
 .result-score { font-size: 44px; font-weight: 800; color: var(--primary); }
+
+.listen-box { display: flex; gap: 10px; margin: 10px 0 14px; }
+.audio-note { text-align: center; margin: 0 0 4px; }

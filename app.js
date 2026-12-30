@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const L = window.SH_LOGIC;
+  const P = window.SH_PRACTICE;
   const app = document.getElementById("app");
   const toastEl = document.getElementById("toast");
   const modalEl = document.getElementById("modal");
@@ -189,6 +190,7 @@
   let recObj = null;
   let recStream = null;
   let recChunks = [];
+  let recToken = 0;
   function pickRecMime() {
     if (typeof MediaRecorder === "undefined") return "";
     const prefs = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"];
@@ -198,6 +200,7 @@
     return "";
   }
   function stopRecorderCleanup(keepUrl) {
+    recToken++;
     if (recObj) {
       try { if (recObj.state !== "inactive") recObj.stop(); } catch (e) {}
       recObj = null;
@@ -214,6 +217,8 @@
   }
   async function startShadowRecording() {
     if (!ui.shadow) return;
+    const shadowAtStart = ui.shadow;
+    const token = ++recToken;
     ui.shadow.error = "";
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
       ui.shadow.error = "当前浏览器不支持页面内录音（建议使用 iPhone Safari 或最新版 Chrome）。仍可正常播放示范发音跟读。";
@@ -222,6 +227,10 @@
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (token !== recToken || ui.shadow !== shadowAtStart || view.name !== "p-shadow") {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       recStream = stream;
       recChunks = [];
       const mime = pickRecMime();
@@ -229,6 +238,7 @@
       recObj = mr;
       mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
       mr.onstop = () => {
+        if (recObj !== mr) return;
         if (recStream) { try { recStream.getTracks().forEach((t) => t.stop()); } catch (e) {} recStream = null; }
         if (ui.shadow) {
           if (ui.shadow.recUrl) { try { URL.revokeObjectURL(ui.shadow.recUrl); } catch (e) {} }
@@ -242,6 +252,7 @@
       ui.shadow.recording = true;
       render();
     } catch (e) {
+      if (token !== recToken) return;
       stopRecorderCleanup(true);
       const name = (e && e.name) || "";
       if (name === "NotAllowedError" || name === "PermissionDeniedError") {
@@ -400,12 +411,12 @@
     const d = ui.drill;
     const l = LESSONS.find((x) => x.id === d.lessonId);
     if (d.finished) {
-      return '<main class="screen has-bottom">' + topbar(l.title, "‹ 返回") +
+      return '<main class="screen has-bottom">' + topbar(P.lessonTitle(l), "‹ 返回") +
         '<div class="card center"><div class="small muted">本课练习完成</div><div class="result-score">答对 ' + d.correct + "/" + l.drill.length + "</div>" +
         "<p>" + (d.correct === l.drill.length ? "全部答对，很棒！" : "错的题目可以回到课程再看一遍。") + "</p></div></main>" +
         bottom('<button type="button" class="btn secondary" data-action="retry-drill">再练一次</button><button type="button" class="btn primary" data-action="finish-lesson">完成本课</button>');
     }
-    const q = l.drill[d.index];
+    const q = P.getDrill(l, d.index);
     const answered = d.picked !== null;
     const n = l.drill.length;
     return '<main class="screen' + (answered ? " has-bottom" : "") + '">' +
@@ -520,7 +531,7 @@
     const p = byId[q.id];
     const answered = z.picked !== null;
     const n = z.questions.length;
-    return '<main class="screen' + (answered ? " has-bottom" : "") + pinyinClass() + '">' +
+    return '<main class="screen' + (answered ? " has-bottom" : "") + '">' +
       '<div class="topbar"><button type="button" class="back" data-action="exit-quiz">退出</button><div class="title">主题小测 · ' + (z.index + 1) + "/" + n + '</div><div class="spacer"></div></div>' +
       '<div class="progress" aria-hidden="true"><span style="width:' + ((z.index + (answered ? 1 : 0)) / n * 100) + '%"></span></div>' +
       '<div class="q-prompt">选出对应的上海话</div><div class="q-show">' + esc(p.meaning) + "</div>" +
@@ -531,9 +542,9 @@
           if (oid === q.id) cls = " correct";
           else if (oid === z.picked) cls = " wrong";
         }
-        return '<button type="button" class="opt' + cls + '" data-qpick="' + oid + '"' + (answered ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span><span class="hz" style="font-size:20px">' + esc(o.characters) + '</span><br><span class="rom small">' + esc(o.romanization) + "</span></span></button>";
+        return '<button type="button" class="opt' + cls + '" data-qpick="' + oid + '"' + (answered ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span><span class="hz" style="font-size:20px">' + esc(o.characters) + '</span></span></button>';
       }).join("") + "</div>" +
-      (answered ? '<div class="feedback ' + (z.picked === q.id ? "ok" : "bad") + '"><strong>' + (z.picked === q.id ? "回答正确" : "再记一下") + '</strong><div class="ex">' + esc(p.characters) + " · " + esc(p.romanization) + " · " + esc(p.meaning) + "</div></div>" : "") +
+      (answered ? '<div class="feedback ' + (z.picked === q.id ? "ok" : "bad") + '"><strong>' + (z.picked === q.id ? "回答正确" : "再记一下") + '</strong><div class="ex">' + esc(p.characters) + " · " + esc(p.meaning) + "</div></div>" : "") +
       "</main>" +
       (answered ? bottom('<button type="button" class="btn primary" data-action="next-quiz">' + (z.index + 1 === n ? "查看结果" : "下一题") + "</button>") : "");
   }
@@ -592,9 +603,8 @@
     if (s.revealed) {
       backHtml = "<hr>" +
         (dir === "zh-to-sh" ? '<div class="front">' + esc(p.characters) + "</div>" : "") +
-        (state.settings.showPinyin ? '<div class="rom" style="font-size:20px">' + esc(p.romanization) + "</div>" : "") +
         (dir === "sh-to-zh" ? '<div class="meaning" style="margin-top:6px">' + esc(p.meaning) + "</div>" : "") +
-        '<p class="small muted" style="margin-top:8px">' + esc(p.usage_note) + "</p>" +
+        (P.reviewNote(p) ? '<p class="small muted" style="margin-top:8px">' + esc(P.reviewNote(p)) + "</p>" : "") +
         '<div class="audio-row" style="width:100%">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div><p class="small muted">AI 合成语音</p>' +
         (card ? '<div class="small muted">第' + card.box + "盒" + (card.box >= 5 ? " · 已掌握" : "") + "</div>" : "");
     }
@@ -647,7 +657,7 @@
       '<h2>每日新学</h2><div class="seg" role="radiogroup" aria-label="每日新学">' +
       [3, 5, 10].map((n) => '<button type="button" role="radio" aria-checked="' + (g === n) + '" class="' + (g === n ? "active" : "") + '" data-goal="' + n + '">' + n + "句</button>").join("") + "</div>" +
       '<h2>设置</h2><div class="list">' +
-      '<button type="button" class="switch" role="switch" aria-checked="' + state.settings.showPinyin + '" data-action="toggle-pinyin"><span>显示拼音</span><span class="track" aria-hidden="true"></span></button>' +
+      '<button type="button" class="switch" role="switch" aria-checked="' + state.settings.showPinyin + '" data-action="toggle-pinyin"><span>显示拼音<br><span class="small muted" style="font-weight:400">用于词语学习页；练习时不显示拼音</span></span><span class="track" aria-hidden="true"></span></button>' +
       '<button type="button" class="setting-row" data-action="pinyin-help"><span>拼音说明</span><span class="chev">›</span></button>' +
       '<button type="button" class="setting-row" data-action="reset" style="color:var(--bad)"><span>重置学习进度</span><span class="chev">›</span></button>' +
       "</div>" +
@@ -750,14 +760,14 @@
       }
       const text = z.mode === "listen"
         ? '<span class="hz" style="font-size:18px">' + esc(o.meaning) + '</span>'
-        : '<span class="hz" style="font-size:20px">' + esc(o.characters) + '</span>' + (state.settings.showPinyin ? '<br><span class="rom small">' + esc(o.romanization) + '</span>' : '');
+        : '<span class="hz" style="font-size:20px">' + esc(o.characters) + '</span>';
       return '<button type="button" class="opt' + cls + '" data-ppick="' + o.id + '"' + (answered ? " disabled" : "") + '><span class="k">' + "ABCD"[i] + '</span><span>' + text + '</span></button>';
     }).join("") + '</div>';
 
     let fbHtml = "";
     if (answered) {
       fbHtml = '<div class="feedback ' + (right ? "ok" : "bad") + '"><strong>' + (right ? "回答正确" : "再记一下") + '</strong>' +
-        '<div class="ex">' + esc(p.characters) + (state.settings.showPinyin ? " · " + esc(p.romanization) : "") + " · " + esc(p.meaning) + '</div>' +
+        '<div class="ex">' + esc(p.characters) + " · " + esc(p.meaning) + '</div>' +
         (!right && z.wrongLogged ? '<div class="small muted" style="margin-top:4px">已加入待复习（按“忘记了”安排）</div>' : '') +
         (z.mode === "match" ? '<div class="audio-row" style="margin-top:10px">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div>' : '') +
         '</div>';
@@ -776,7 +786,6 @@
     return '<main class="screen has-bottom' + pinyinClass() + '">' + topbar("跟读对比 · " + (sh.index + 1) + "/" + sh.items.length) +
       '<div class="progress" aria-hidden="true"><span style="width:' + ((sh.index + 1) / sh.items.length * 100) + '%"></span></div>' +
       '<div class="card phrase-hero"><div class="big">' + esc(p.characters) + '</div>' +
-      '<div class="pinyin-block"><div class="rom">' + esc(p.romanization) + '</div></div>' +
       '<div class="meaning" style="margin-top:6px">' + esc(p.meaning) + '</div>' +
       '<div class="audio-row" style="margin-top:14px">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div>' +
       '<div class="rec-box">' +
@@ -824,7 +833,6 @@
           '<button type="button" class="audio-mini" data-action="audio" data-src="' + esc(ln.audio) + '" data-speed="normal" aria-label="播放第' + (idx + 1) + '句">🔈<br>播放</button>' +
           '<button type="button" class="audio-mini" data-action="audio" data-src="' + esc(ln.audio) + '" data-speed="slow" aria-label="慢速播放第' + (idx + 1) + '句">🐢<br>慢速</button></div>' +
           '<div class="dlg-text">' + esc(ln.text) + '</div>' +
-          '<div class="pinyin-block"><div class="rom">' + esc(ln.rom) + '</div></div>' +
           '<button type="button" class="dlg-reveal' + (shown ? " shown" : "") + '" data-action="dlg-reveal" data-idx="' + idx + '">' +
           (shown ? esc(ln.meaning) : "点击查看普通话意思") + '</button></div>';
       }).join("") +
@@ -832,6 +840,50 @@
   }
 
   function ds_hideToast() { clearTimeout(toastTimer); toastEl.hidden = true; return true; }
+
+  const PRACTICE_VIEWS = ["drill", "quiz", "card", "practice-hub", "p-quiz", "p-shadow", "p-dialogues", "p-dialogue"];
+
+  function decoratePractice() {
+    if (!PRACTICE_VIEWS.includes(view.name)) return;
+    const main = app.querySelector("main.screen");
+    if (!main) return;
+    main.classList.add("practice-screen");
+
+    let bar = main.querySelector(":scope > .topbar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "topbar";
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = view.name === "card" ? "复习" : "练习";
+      bar.appendChild(title);
+      main.insertBefore(bar, main.firstChild);
+    }
+    bar.classList.add("practice-topbar");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "main-menu-btn";
+    button.dataset.action = "main-menu";
+    button.setAttribute("aria-label", "返回主菜单");
+    button.innerHTML = '<span aria-hidden="true">≡</span><span>主菜单</span>';
+
+    const secondary = bar.querySelector(".back");
+    const spacer = bar.querySelector(".spacer");
+    if (spacer) spacer.remove();
+    bar.insertBefore(button, bar.firstChild);
+    if (secondary) {
+      secondary.classList.add("practice-back");
+      if (secondary.textContent === "退出" || secondary.textContent === "‹ 返回") secondary.textContent = "‹ 返回";
+      bar.appendChild(secondary);
+    }
+  }
+
+  function goMainMenu() {
+    stopAudioAndRec();
+    if (view.name === "card") ui.session = null;
+    modalEl.hidden = true;
+    tab("home");
+  }
 
   function render() {
     let html = "";
@@ -854,6 +906,7 @@
       default: html = home();
     }
     app.innerHTML = html;
+    decoratePractice();
     if (ds_hideToast()) {}
     const search = document.getElementById("search");
     if (search) {
@@ -873,6 +926,7 @@
     if (!el) return;
     const ds = el.dataset;
 
+    if (ds.action === "main-menu") { goMainMenu(); return; }
     if (ds.tab) { tab(ds.tab); return; }
     if (ds.dialect && DIALECTS[ds.dialect]) {
       if (ds.dialect !== dialectId) {
@@ -926,7 +980,7 @@
       const d = ui.drill;
       if (d.picked !== null) return;
       d.picked = Number(ds.pick);
-      const q = LESSONS.find((x) => x.id === d.lessonId).drill[d.index];
+      const q = P.getDrill(LESSONS.find((x) => x.id === d.lessonId), d.index);
       if (d.picked === q.answer) d.correct++;
       render();
       return;

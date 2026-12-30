@@ -263,3 +263,53 @@ table.tbl tr:last-child td { border-bottom: 0; }
 
 .dlg-line.second { margin-left: 24px; background: #fffaf2; }
 .dlg-line.second .dlg-spk { color: #a43d2d; background: #f8e9e3; }
+
+/* Practice screens: persistent navigation and no romanization. */
+.practice-screen {
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-top: 0;
+}
+.topbar.practice-topbar {
+  position: sticky; top: 0; z-index: 12;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  margin: 0 calc(-16px - env(safe-area-inset-right)) 8px calc(-16px - env(safe-area-inset-left));
+  padding: calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.main-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  grid-column: 1;
+  min-width: 88px; min-height: 44px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--primary);
+  font-size: 16px; font-weight: 700; line-height: 1.2;
+  white-space: nowrap;
+}
+.main-menu-btn:active { background: var(--primary-soft); }
+.main-menu-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.practice-topbar .title {
+  grid-column: 2; min-width: 0;
+  font-size: 16px; line-height: 1.25; text-align: left;
+  overflow-wrap: anywhere;
+  padding-left: 4px;
+}
+.practice-topbar .practice-back {
+  grid-column: 3;
+  min-width: 44px; min-height: 44px;
+  padding: 6px 2px;
+  font-size: 15px; text-align: right; white-space: nowrap;
+}
+.practice-screen .rom, .practice-screen .pinyin-block { display: none !important; }
+@media (max-width: 350px) {
+  .main-menu-btn { min-width: 80px; padding: 6px 9px; gap: 4px; font-size: 15px; }
+  .practice-topbar .title { font-size: 14px; }
+  .practice-topbar .practice-back { font-size: 14px; }
+}

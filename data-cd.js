@@ -4220,7 +4220,7 @@ const CD_DATA = {
     {
       "id": "cd_d1",
       "title": "在面馆点菜",
-      "subtitle": "点餐、辣度、买单",
+      "subtitle": "点餐、辣度、等候",
       "lines": [
         {
           "speaker": "顾客",
@@ -4230,25 +4230,32 @@ const CD_DATA = {
           "audio": "audio/cd/dialogues/d1_1.mp3"
         },
         {
-          "speaker": "顾客",
-          "text": "不要太辣，来一杯茶。",
-          "rom": "bu2 yao4 tai4 na2, nai2 yi2 bei1 ca2",
-          "meaning": "不要太辣，来一杯茶。",
+          "speaker": "老板",
+          "text": "你吃辣不？",
+          "rom": "nyi3 ci2 na2 bu2?",
+          "meaning": "你吃辣吗？",
           "audio": "audio/cd/dialogues/d1_2.mp3"
         },
         {
           "speaker": "顾客",
-          "text": "真好吃！老板，买单。",
-          "rom": "zen1 hao3 ci2! nao3 ban3, mai3 dan1",
-          "meaning": "真好吃！老板，结账。",
+          "text": "不要太辣，来一杯茶。",
+          "rom": "bu2 yao4 tai4 na2, nai2 yi2 bei1 ca2",
+          "meaning": "不要太辣，来一杯茶。",
           "audio": "audio/cd/dialogues/d1_3.mp3"
+        },
+        {
+          "speaker": "老板",
+          "text": "要得，你先坐一下。",
+          "rom": "yao4 de2, nyi3 xian1 zo4 yi2 ha4",
+          "meaning": "好的，你先坐一会儿。",
+          "audio": "audio/cd/dialogues/d1_4.mp3"
         }
       ]
     },
     {
       "id": "cd_d2",
       "title": "买东西讲价",
-      "subtitle": "问价、讲价、付款",
+      "subtitle": "问价、讲价、成交",
       "lines": [
         {
           "speaker": "顾客",
@@ -4258,25 +4265,32 @@ const CD_DATA = {
           "audio": "audio/cd/dialogues/d2_1.mp3"
         },
         {
-          "speaker": "顾客",
-          "text": "太贵了，相因点嘛。",
-          "rom": "tai4 gui4 no3, xiang1 yin1 dian3 ma1",
-          "meaning": "太贵了，便宜一点嘛。",
+          "speaker": "老板",
+          "text": "这个五十块。",
+          "rom": "ze4 go4 wu3 si2 kuai3",
+          "meaning": "这个五十块。",
           "audio": "audio/cd/dialogues/d2_2.mp3"
         },
         {
           "speaker": "顾客",
-          "text": "要得，收现金不？",
-          "rom": "yao4 de2, sou1 xian4 jin1 bu2?",
-          "meaning": "好的，收现金吗？",
+          "text": "太贵了，相因点嘛。",
+          "rom": "tai4 gui4 no3, xiang1 yin1 dian3 ma1",
+          "meaning": "太贵了，便宜一点嘛。",
           "audio": "audio/cd/dialogues/d2_3.mp3"
+        },
+        {
+          "speaker": "老板",
+          "text": "要得，四十块，拿去嘛。",
+          "rom": "yao4 de2, si4 si2 kuai3, na2 qie4 ma1",
+          "meaning": "好的，四十块，拿走吧。",
+          "audio": "audio/cd/dialogues/d2_4.mp3"
         }
       ]
     },
     {
       "id": "cd_d3",
       "title": "打车去火车站",
-      "subtitle": "报地址、指路、停车",
+      "subtitle": "报地址、停车、下车",
       "lines": [
         {
           "speaker": "乘客",
@@ -4286,10 +4300,10 @@ const CD_DATA = {
           "audio": "audio/cd/dialogues/d3_1.mp3"
         },
         {
-          "speaker": "乘客",
-          "text": "前面左转，一直走。",
-          "rom": "qian2 mian4 zo3 zuan3, yi2 zi2 zou3",
-          "meaning": "前面左转，一直走。",
+          "speaker": "司机",
+          "text": "要得，你在哪儿下车？",
+          "rom": "yao4 de2, nyi3 zai4 nar3 xia4 ce1?",
+          "meaning": "好的，你在哪里下车？",
           "audio": "audio/cd/dialogues/d3_2.mp3"
         },
         {
@@ -4298,6 +4312,13 @@ const CD_DATA = {
           "rom": "qian2 mian4 tin2 yi2 ha4, xie4 xie4!",
           "meaning": "前面停一下，谢谢！",
           "audio": "audio/cd/dialogues/d3_3.mp3"
+        },
+        {
+          "speaker": "司机",
+          "text": "到火车站了，你慢走。",
+          "rom": "dao4 ho3 ce1 zan4 no3, nyi3 man4 zou3",
+          "meaning": "到火车站了，你慢走。",
+          "audio": "audio/cd/dialogues/d3_4.mp3"
         }
       ]
     },

@@ -259,3 +259,6 @@ table.tbl tr:last-child td { border-bottom: 0; }
 .dlg-reveal.shown { border-style: solid; background: #f6f2eb; color: var(--ink, #1f1a17); }
 
 .opts .opt { width: 100%; }
+
+.dlg-line.second { margin-left: 24px; background: #fffaf2; }
+.dlg-line.second .dlg-spk { color: #a43d2d; background: #f8e9e3; }

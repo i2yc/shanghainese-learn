@@ -127,10 +127,13 @@
       "</div>";
   }
   let player = null;
+  function audioUrl(src) {
+    return /^audio\/(?:cd\/)?dialogues\/.*\.mp3$/.test(src) ? src + "?v=5" : src;
+  }
   function playClip(src, slow) {
     if (!src) { toast("这段音频暂时无法播放"); return; }
     if (player) { try { player.pause(); } catch (e) { /* ignore */ } player = null; }
-    const a = new Audio(src);
+    const a = new Audio(audioUrl(src));
     a.preload = "auto";
     a.preservesPitch = true;
     a.webkitPreservesPitch = true;
@@ -158,7 +161,7 @@
         return;
       }
       const src = srcs[idx++];
-      const a = new Audio(src);
+      const a = new Audio(audioUrl(src));
       a.preload = "auto";
       player = a;
       window.SH_LAST_AUDIO = { src: src, slow: false, rate: 1 };
@@ -698,7 +701,7 @@
       '<button type="button" class="mode-card" data-action="start-pmode" data-mode="listen"><span class="mode-ico" aria-hidden="true">🎧</span><span class="grow"><div class="hz" style="font-size:18px">听音选意思</div><div class="small muted">听方言发音（可慢速），选出普通话意思</div></span><span class="chev">›</span></button>' +
       '<button type="button" class="mode-card" data-action="start-pmode" data-mode="match"><span class="mode-ico" aria-hidden="true">💬</span><span class="grow"><div class="hz" style="font-size:18px">看普通话选方言</div><div class="small muted">看普通话意思，选出对应' + esc(D.name) + '（答题后可听发音）</div></span><span class="chev">›</span></button>' +
       '<button type="button" class="mode-card" data-action="start-pmode" data-mode="shadow"><span class="mode-ico" aria-hidden="true">🎙️</span><span class="grow"><div class="hz" style="font-size:18px">跟读对比</div><div class="small muted">听示范录音，录下自己的发音并对比回放</div></span><span class="chev">›</span></button>' +
-      '<button type="button" class="mode-card" data-action="open-dialogues"><span class="mode-ico" aria-hidden="true">🗣️</span><span class="grow"><div class="hz" style="font-size:18px">情景对话</div><div class="small muted">' + DIALOGUES.length + ' 组日常 3 句小对话，逐句听读与翻译</div></span><span class="chev">›</span></button>' +
+      '<button type="button" class="mode-card" data-action="open-dialogues"><span class="mode-ico" aria-hidden="true">🗣️</span><span class="grow"><div class="hz" style="font-size:18px">情景对话</div><div class="small muted">' + DIALOGUES.length + ' 组日常双人对话，逐句听读与翻译</div></span><span class="chev">›</span></button>' +
       '</div></main>';
   }
 
@@ -782,10 +785,10 @@
 
   function dialoguesScreen() {
     return '<main class="screen' + pinyinClass() + '">' + topbar(D.name + " · 情景对话") +
-      '<p class="small muted">每段 3 句生活对话，可逐句听读或整段连播，点每句下方查看普通话意思。</p>' +
+      '<p class="small muted">每段都是两人轮流说话的生活对话，可逐句听读或整段连播，点每句下方查看普通话意思。</p>' +
       '<div class="list">' + DIALOGUES.map((dlg, i) =>
         '<button type="button" class="item" data-dialogue="' + dlg.id + '"><span class="num">' + (i + 1) + '</span>' +
-        '<span class="grow"><span class="hz" style="font-size:18px">' + esc(dlg.title) + '</span><br><span class="small muted">' + esc(dlg.scene) + ' · ' + dlg.lines.length + ' 句</span></span>' +
+        '<span class="grow"><span class="hz" style="font-size:18px">' + esc(dlg.title) + '</span><br><span class="small muted">' + esc((dlg.subtitle || dlg.scene || "")) + ' · ' + dlg.lines.length + ' 句</span></span>' +
         '<span class="chev">›</span></button>'
       ).join("") + '</div></main>';
   }
@@ -796,13 +799,14 @@
     if (!ui.dlg || ui.dlg.id !== dlg.id) ui.dlg = { id: dlg.id, revealed: {} };
     const allShown = dlg.lines.every((_, idx) => ui.dlg.revealed[idx]);
     return '<main class="screen' + pinyinClass() + '">' + topbar(dlg.title) +
-      '<div class="small muted" style="margin-bottom:10px">' + esc(dlg.scene) + '</div>' +
+      '<div class="small muted" style="margin-bottom:10px">' + esc((dlg.subtitle || dlg.scene || "")) + '</div>' +
       '<div class="row" style="margin-bottom:12px">' +
       '<button type="button" class="btn primary small-btn grow" data-action="dlg-play-all" data-did="' + dlg.id + '">▶ 整段连播</button>' +
       '<button type="button" class="btn secondary small-btn" data-action="dlg-toggle-all" data-did="' + dlg.id + '">' + (allShown ? "隐藏意思" : "显示全部意思") + '</button></div>' +
       dlg.lines.map((ln, idx) => {
         const shown = !!ui.dlg.revealed[idx];
-        return '<div class="dlg-line"><div class="dlg-head"><span class="dlg-spk">' + esc(ln.speaker) + '</span><span class="grow"></span>' +
+        const second = ln.speaker !== dlg.lines[0].speaker;
+        return '<div class="dlg-line' + (second ? ' second' : '') + '"><div class="dlg-head"><span class="dlg-spk">' + esc(ln.speaker) + '</span><span class="grow"></span>' +
           '<button type="button" class="audio-mini" data-action="audio" data-src="' + esc(ln.audio) + '" data-speed="normal" aria-label="播放第' + (idx + 1) + '句">🔈<br>播放</button>' +
           '<button type="button" class="audio-mini" data-action="audio" data-src="' + esc(ln.audio) + '" data-speed="slow" aria-label="慢速播放第' + (idx + 1) + '句">🐢<br>慢速</button></div>' +
           '<div class="dlg-text">' + esc(ln.text) + '</div>' +

@@ -4484,7 +4484,7 @@ const SH_DATA = {
     {
       "id": "sh_d1",
       "title": "在面馆点菜",
-      "subtitle": "点餐、忌口、结账",
+      "subtitle": "点餐、点饮料、等候",
       "lines": [
         {
           "speaker": "顾客",
@@ -4494,25 +4494,32 @@ const SH_DATA = {
           "audio": "audio/dialogues/d1_1.mp3"
         },
         {
-          "speaker": "顾客",
-          "text": "覅辣，谢谢侬。",
-          "rom": "viau6 laq8, zhia6 zhia6 non6",
-          "meaning": "不要辣，谢谢你。",
+          "speaker": "老板",
+          "text": "侬要喝啥？",
+          "rom": "non6 iau5 heq7 sa5?",
+          "meaning": "你要喝什么？",
           "audio": "audio/dialogues/d1_2.mp3"
         },
         {
           "speaker": "顾客",
-          "text": "老好吃个！结账，谢谢。",
-          "rom": "lau6 hau5 chiq7 geq8! ciq7 tsan5, zhia6 zhia6",
-          "meaning": "非常好吃！结账，谢谢。",
+          "text": "来一杯茶，谢谢侬。",
+          "rom": "le6 iq7 pe1 zo6, zhia6 zhia6 non6",
+          "meaning": "来一杯茶，谢谢你。",
           "audio": "audio/dialogues/d1_3.mp3"
+        },
+        {
+          "speaker": "老板",
+          "text": "好个，稍为等一歇。",
+          "rom": "hau5 geq8, sau1 we6 ten5 iq7 shiq7",
+          "meaning": "好的，稍等一下。",
+          "audio": "audio/dialogues/d1_4.mp3"
         }
       ]
     },
     {
       "id": "sh_d2",
       "title": "买东西讲价",
-      "subtitle": "问价、还价、付款",
+      "subtitle": "问价、还价、成交",
       "lines": [
         {
           "speaker": "顾客",
@@ -4522,25 +4529,32 @@ const SH_DATA = {
           "audio": "audio/dialogues/d2_1.mp3"
         },
         {
-          "speaker": "顾客",
-          "text": "忒贵勒，便宜一点好伐？",
-          "rom": "theq7 ciu5 leq8, bi6 gni6 iq7 ti5 hau5 va0?",
-          "meaning": "太贵了，便宜一点好吗？",
+          "speaker": "老板",
+          "text": "五十块。",
+          "rom": "ng6 zeq8 khue5",
+          "meaning": "五十块。",
           "audio": "audio/dialogues/d2_2.mp3"
         },
         {
           "speaker": "顾客",
-          "text": "好个，收现金伐？",
-          "rom": "hau5 geq8, seu1 yi6 cin1 va0?",
-          "meaning": "好的，收现金吗？",
+          "text": "忒贵勒，便宜一点好伐？",
+          "rom": "theq7 ciu5 leq8, bi6 gni6 iq7 ti5 hau5 va0?",
+          "meaning": "太贵了，便宜一点好吗？",
           "audio": "audio/dialogues/d2_3.mp3"
+        },
+        {
+          "speaker": "老板",
+          "text": "好个，四十块。",
+          "rom": "hau5 geq8, sy5 zeq8 khue5",
+          "meaning": "好的，四十块。",
+          "audio": "audio/dialogues/d2_4.mp3"
         }
       ]
     },
     {
       "id": "sh_d3",
       "title": "打车去外滩",
-      "subtitle": "报地址、指路、下车",
+      "subtitle": "报地址、停车、下车",
       "lines": [
         {
           "speaker": "乘客",
@@ -4550,10 +4564,10 @@ const SH_DATA = {
           "audio": "audio/dialogues/d3_1.mp3"
         },
         {
-          "speaker": "乘客",
-          "text": "前头左转弯。",
-          "rom": "zhi6 deu6 tsu5 tsoe5 ue1",
-          "meaning": "前面左转。",
+          "speaker": "司机",
+          "text": "好个，侬辣啥地方下车？",
+          "rom": "hau5 geq8, non6 laq8 sa5 di6 faon1 gho6 tsho1?",
+          "meaning": "好的，你在什么地方下车？",
           "audio": "audio/dialogues/d3_2.mp3"
         },
         {
@@ -4562,6 +4576,13 @@ const SH_DATA = {
           "rom": "laq8 zhi6 deu6 din6 iq7 shiq7, zhia6 zhia6 non6",
           "meaning": "在前面停一下，谢谢你。",
           "audio": "audio/dialogues/d3_3.mp3"
+        },
+        {
+          "speaker": "司机",
+          "text": "好个，到外滩勒。",
+          "rom": "hau5 geq8, tau5 nga6 the1 leq8",
+          "meaning": "好的，到外滩了。",
+          "audio": "audio/dialogues/d3_4.mp3"
         }
       ]
     },

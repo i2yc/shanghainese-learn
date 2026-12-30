@@ -846,37 +846,155 @@
   const PRACTICE_VIEWS = ["drill", "quiz", "card", "practice-hub", "p-quiz", "p-shadow", "p-dialogues", "p-dialogue"];
 
   function decoratePractice() {
-    if (!PRACTICE_VIEWS.includes(view.name)) return;
+    const isPractice = PRACTICE_VIEWS.includes(view.name);
+    if (!isPractice && view.name !== "lesson" && view.name !== "detail" && view.name !== "phrases") return;
     const main = app.querySelector("main.screen");
     if (!main) return;
-    main.classList.add("practice-screen");
+    main.classList.add("has-thumb-nav");
 
-    let bar = main.querySelector(":scope > .topbar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.className = "topbar";
-      const title = document.createElement("div");
-      title.className = "title";
-      title.textContent = view.name === "card" ? "复习" : "练习";
-      bar.appendChild(title);
-      main.insertBefore(bar, main.firstChild);
+    const nav = document.createElement("nav");
+    nav.className = "thumb-nav";
+    nav.setAttribute("aria-label", "页面导航");
+
+    const bar = main.querySelector(":scope > .topbar");
+    let backButton = bar && bar.querySelector(".back");
+    if (view.name === "card" && !(ui.session && !L.sessionDone(ui.session))) {
+      backButton = document.createElement("button");
+      backButton.type = "button";
+      backButton.dataset.tab = "review";
     }
-    bar.classList.add("practice-topbar");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "main-menu-btn";
-    button.dataset.action = "main-menu";
-    button.setAttribute("aria-label", "返回主菜单");
-    button.innerHTML = '<span aria-hidden="true">≡</span><span>主菜单</span>';
+    if (!backButton && view.name === "phrases") {
+      backButton = document.createElement("button");
+      backButton.type = "button";
+      backButton.dataset.tab = "home";
+    }
+    if (backButton) {
+      backButton.className = "thumb-nav-btn thumb-back";
+      backButton.textContent = "‹ 返回";
+      backButton.setAttribute("aria-label", "返回");
+      nav.appendChild(backButton);
+    }
+    if (isPractice) {
+      main.classList.add("practice-screen");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "thumb-nav-btn main-menu-btn";
+      button.dataset.action = "main-menu";
+      button.setAttribute("aria-label", "返回主菜单");
+      button.innerHTML = '<span aria-hidden="true">≡</span><span>主菜单</span>';
+      nav.appendChild(button);
+    }
+    if (bar) {
+      bar.classList.add("title-only");
+      const spacer = bar.querySelector(".spacer");
+      if (spacer) spacer.remove();
+    }
+    app.appendChild(nav);
+  }
 
-    const secondary = bar.querySelector(".back");
-    const spacer = bar.querySelector(".spacer");
-    if (spacer) spacer.remove();
-    bar.insertBefore(button, bar.firstChild);
-    if (secondary) {
-      secondary.classList.add("practice-back");
-      if (secondary.textContent === "退出" || secondary.textContent === "‹ 返回") secondary.textContent = "‹ 返回";
-      bar.appendChild(secondary);
+  // Position floating navigation in the thumb-reach band, away from controls.
+  function thumbOverlaps(main, nav) {
+    const rects = [...nav.querySelectorAll("button")].map((el) => el.getBoundingClientRect());
+    if (!rects.length) return [];
+    const left = Math.min(...rects.map((r) => r.left)) - 4;
+    const right = Math.max(...rects.map((r) => r.right)) + 4;
+    const top = Math.min(...rects.map((r) => r.top)) - 4;
+    const bottomEdge = Math.max(...rects.map((r) => r.bottom)) + 4;
+    return [...main.querySelectorAll("button, input, summary, a[href]")].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 &&
+        r.left < right && r.right > left && r.top < bottomEdge && r.bottom > top;
+    });
+  }
+
+  function placeThumbNav(main, nav) {
+    nav.style.removeProperty("bottom");
+    const base = parseFloat(getComputedStyle(nav).bottom) || 0;
+    const h = window.innerHeight;
+    const candidates = [0];
+    for (let v = 26; v <= 34; v += 2) {
+      if (Math.abs(h * v / 100 - base) > 1) candidates.push(h * v / 100 - base);
+    }
+    let best = 0;
+    let bestCount = Infinity;
+    for (const delta of candidates) {
+      if (delta === 0) nav.style.removeProperty("bottom");
+      else nav.style.bottom = (base + delta) + "px";
+      const count = thumbOverlaps(main, nav).length;
+      if (count < bestCount) {
+        best = delta;
+        bestCount = count;
+      }
+      if (count === 0) break;
+    }
+    if (best === 0) nav.style.removeProperty("bottom");
+    else nav.style.bottom = (base + best) + "px";
+  }
+
+  function spaceForThumbNav(keepGaps) {
+    restoreThumbClearance();
+    const main = app.querySelector("main.has-thumb-nav");
+    const nav = app.querySelector(".thumb-nav");
+    if (!main || !nav) return;
+    if (keepGaps !== true) main.querySelectorAll(".thumb-gap").forEach((el) => el.remove());
+    placeThumbNav(main, nav);
+    if (keepGaps === true) {
+      narrowThumbOverlaps(main, nav);
+      return;
+    }
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const overlap = thumbOverlaps(main, nav)[0];
+      if (!overlap) break;
+      let target = overlap;
+      while (target.parentElement && target.parentElement !== main) {
+        const parent = target.parentElement;
+        const cs = getComputedStyle(parent);
+        if (target.tagName === "SUMMARY" || (cs.display.includes("flex") && cs.flexDirection.startsWith("row")) ||
+            cs.display.includes("grid") ||
+            parent.tagName === "TR" || parent.tagName === "TBODY" ||
+            parent.tagName === "THEAD" || parent.tagName === "TABLE") {
+          target = parent;
+        } else break;
+      }
+      const navBottom = Math.max(...[...nav.querySelectorAll("button")].map((el) => el.getBoundingClientRect().bottom));
+      const targetTop = target.getBoundingClientRect().top;
+      const gap = Math.ceil(navBottom + 8 - targetTop);
+      if (gap <= 0) break;
+      const spacer = document.createElement("div");
+      spacer.className = "thumb-gap";
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.height = gap + "px";
+      target.parentElement.insertBefore(spacer, target);
+    }
+    narrowThumbOverlaps(main, nav);
+  }
+
+  let thumbCleared = [];
+  function restoreThumbClearance() {
+    for (const item of thumbCleared) {
+      if (item.max) item.el.style.setProperty("max-width", item.max, item.priority);
+      else item.el.style.removeProperty("max-width");
+    }
+    thumbCleared = [];
+  }
+
+  function narrowThumbOverlaps(main, nav) {
+    const rects = [...nav.querySelectorAll("button")].map((el) => el.getBoundingClientRect());
+    const left = Math.min(...rects.map((r) => r.left));
+    const targets = new Set();
+    for (const el of thumbOverlaps(main, nav)) {
+      const row = el.closest(".audio-row, .listen-box, .ex-row, .dlg-head, .row, .chips, .seg, table, details");
+      targets.add(row && main.contains(row) ? row : el);
+    }
+    for (const el of targets) {
+      const r = el.getBoundingClientRect();
+      thumbCleared.push({
+        el: el,
+        max: el.style.getPropertyValue("max-width"),
+        priority: el.style.getPropertyPriority("max-width")
+      });
+      el.style.setProperty("max-width", Math.max(44, Math.floor(left - 8 - r.left)) + "px", "important");
     }
   }
 
@@ -907,8 +1025,11 @@
       case "p-dialogue": html = dialogueDetail(view.id); break;
       default: html = home();
     }
+    restoreThumbClearance();
     app.innerHTML = html;
     decoratePractice();
+    spaceForThumbNav();
+    requestAnimationFrame(spaceForThumbNav);
     if (ds_hideToast()) {}
     const search = document.getElementById("search");
     if (search) {
@@ -1165,6 +1286,23 @@
   });
 
   modalEl.addEventListener("click", (ev) => { if (ev.target === modalEl) modalEl.hidden = true; });
+  let thumbFrame = 0;
+  let thumbKeepGaps = false;
+  function scheduleThumbSpacing(event) {
+    const keep = !!(event && event.type === "scroll");
+    if (thumbFrame) {
+      thumbKeepGaps = thumbKeepGaps && keep;
+      return;
+    }
+    thumbKeepGaps = keep;
+    thumbFrame = requestAnimationFrame(() => {
+      thumbFrame = 0;
+      spaceForThumbNav(thumbKeepGaps);
+    });
+  }
+  window.addEventListener("resize", scheduleThumbSpacing);
+  app.addEventListener("toggle", scheduleThumbSpacing, true);
+  window.addEventListener("scroll", scheduleThumbSpacing, { passive: true });
 
   render();
   window.SH_APP = { getState: () => state, getRootState: () => rootState, getDialect: () => dialectId, reload: () => { rootState = load(); dialectId = rootState.activeDialect; syncDialect(); render(); }, getView: () => view };

@@ -32,3 +32,8 @@ By Judy Builds Apps.
 ## 日常练习
 
 支持四种练习模式：听音选意思、看普通话选方言、本机跟读录音对比（不上传）以及 每种方言 5 组双人情景对话（每组 3～4 句）。
+
+## 长沙话课程
+
+- 6 节发音入门（6 个声调含入声、n/l 不分与无翘舌、古浊声母清化与 f/h、鼻化韵母）、30 句日常短句（6 个主题）与 5 组双人情景对话。
+- 长沙话音频由 [inclusionAI/LLaDA3.0-Live](https://huggingface.co/inclusionAI/LLaDA3.0-Live) Talker（Apache-2.0）生成，属于实验性 AI 合成语音。

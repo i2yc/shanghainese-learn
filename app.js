@@ -41,8 +41,14 @@
       badge: "川",
       welcome_note: "成都话采用维基词典四川话拼音，声调数字：1 阴平(55) · 2 阳平(21) · 3 上声(53) · 4 去声(213)。学习记录只保存在本机。",
     }),
+    cs: Object.assign({}, window.CS_DATA, {
+      dialect_id: "cs",
+      name: "长沙话",
+      badge: "湘",
+      welcome_note: "长沙话采用维基词典湘语拼音，声调数字：1 阴平(33) · 2 阳平(13) · 3 上声(41) · 4 阴去(45) · 5 阳去(21) · 6 入声(24)。学习记录只保存在本机。",
+    }),
   };
-  const DIALECT_LIST = [DIALECTS.sh, DIALECTS.cd];
+  const DIALECT_LIST = [DIALECTS.sh, DIALECTS.cd, DIALECTS.cs];
 
   // ---------- storage ----------
   function load() {
@@ -128,7 +134,7 @@
   }
   let player = null;
   function audioUrl(src) {
-    return /^audio\/(?:cd\/)?dialogues\/.*\.mp3$/.test(src) ? src + "?v=5" : src;
+    return /^audio\/(?:cd\/)?dialogues\/.*\.mp3$/.test(src) ? src + "?v=6" : src;
   }
   function playClip(src, slow) {
     if (!src) { toast("这段音频暂时无法播放"); return; }
@@ -356,7 +362,7 @@
       body += '<h2>' + esc(D.name) + '</h2><table class="tbl"><thead><tr><th>声调</th><th>音高</th><th>调形</th><th>例字</th></tr></thead><tbody>' +
         l.tones.map((t) => "<tr><td><span class=\"tone-name\">" + t.name + "</span><br><span class=\"small muted\">" + t.num + "</span></td><td>" + pitchSvg(t.pitch, t.num >= 7) + "<br>" + t.pitch + "</td><td>" + t.shape + "</td><td>" + esc(t.example) + "</td></tr>").join("") +
         "</tbody></table>" +
-        '<h2>和普通话对比</h2><table class="tbl"><thead><tr><th>上海话</th><th>和普通话的区别</th></tr></thead><tbody>' +
+        '<h2>和普通话对比</h2><table class="tbl"><thead><tr><th>' + esc(D.name) + '</th><th>和普通话的区别</th></tr></thead><tbody>' +
         l.tones.map((t) => "<tr><td><span class=\"tone-name\">" + t.name + "</span> " + t.pitch + "</td><td>" + esc(t.compare) + "</td></tr>").join("") + "</tbody></table>" +
         '<div class="label">普通话的四个声调</div><table class="tbl"><tbody>' +
         l.mandarin.map((m) => "<tr><td>" + m[0] + "</td><td>" + m[1] + "</td><td>" + esc(m[2]) + "</td></tr>").join("") + "</tbody></table>";
@@ -643,6 +649,7 @@
       '<h2>音频说明</h2><p class="small muted">本应用的发音均为 AI 合成语音，不是真人录音。合成读音可能和课程标注不完全一致，请以可靠的方言录音或母语者发音为准。</p>' +
       '<p class="small muted">· 上海话：由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。</p>' +
       '<p class="small muted">· 成都话：由 <a href="https://huggingface.co/ASLP-lab/M5-TTS" rel="noopener">ASLP-lab M5-TTS</a>（<code>chuan</code>）生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。</p>' +
+      '<p class="small muted">· 长沙话：由 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" rel="noopener">inclusionAI LLaDA3.0-Live Talker</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。长沙话语音目前为实验性合成，个别词句可能略带普通话口音。</p>' +
       '<p class="small muted" style="margin-top:14px">学习进度只保存在本机浏览器中，不需要账号，也不会上传。</p>' +
       '<div class="footer">Judy Builds Apps</div></main>' + tabs("me");
   }

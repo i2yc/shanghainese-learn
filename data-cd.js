@@ -1,5 +1,5 @@
-(function (root) {
-  const DATA = {
+/* Dialect dataset */
+const CD_DATA = {
   "version": 1,
   "dialect_id": "cd",
   "name": "成都话",
@@ -42,6 +42,36 @@
       "id": "cd_t6",
       "name": "日常生活",
       "subtitle": "时间、节奏、玩耍"
+    },
+    {
+      "id": "cd_t7",
+      "name": "吃饭点菜",
+      "subtitle": "点单、口味、打包"
+    },
+    {
+      "id": "cd_t8",
+      "name": "买东西讲价",
+      "subtitle": "讲价、试穿、付款"
+    },
+    {
+      "id": "cd_t9",
+      "name": "打车问路",
+      "subtitle": "目的地、转弯、停车"
+    },
+    {
+      "id": "cd_t10",
+      "name": "家人朋友",
+      "subtitle": "介绍、称呼、寒暄"
+    },
+    {
+      "id": "cd_t11",
+      "name": "天气与健康",
+      "subtitle": "冷热下雨、看病休息"
+    },
+    {
+      "id": "cd_t12",
+      "name": "夸人与感叹",
+      "subtitle": "夸赞、开心、致谢"
     }
   ],
   "lessons": [
@@ -981,7 +1011,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p02",
@@ -1047,7 +1078,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p03",
@@ -1107,7 +1139,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p04",
@@ -1146,7 +1179,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p05",
@@ -1192,7 +1226,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p06",
@@ -1231,7 +1266,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p07",
@@ -1277,7 +1313,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p08",
@@ -1323,7 +1360,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p09",
@@ -1373,7 +1411,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p10",
@@ -1412,7 +1451,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p11",
@@ -1479,7 +1519,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p12",
@@ -1518,7 +1559,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p13",
@@ -1571,7 +1613,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p14",
@@ -1624,7 +1667,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p15",
@@ -1684,7 +1728,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p16",
@@ -1730,7 +1775,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p17",
@@ -1790,7 +1836,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p18",
@@ -1836,7 +1883,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p19",
@@ -1889,7 +1937,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p20",
@@ -1942,7 +1991,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p21",
@@ -1981,7 +2031,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p22",
@@ -2034,7 +2085,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p23",
@@ -2080,7 +2132,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p24",
@@ -2126,7 +2179,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p25",
@@ -2193,7 +2247,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p26",
@@ -2253,7 +2308,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p27",
@@ -2292,7 +2348,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p28",
@@ -2331,7 +2388,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p29",
@@ -2377,7 +2435,8 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
     },
     {
       "id": "p30",
@@ -2423,7 +2482,1731 @@
       "sources": [
         "Wiktionary:Chinese entry guidelines/Sichuanese",
         "Wikipedia:Chengdu-Chongqing dialect"
-      ]
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p31",
+      "theme_id": "cd_t7",
+      "theme": "吃饭点菜",
+      "characters": "来一碗面。",
+      "romanization": "nai2 yi2 wan3 mian4",
+      "syllables": [
+        {
+          "character": "来",
+          "romanization": "nai2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "一",
+          "romanization": "yi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "碗",
+          "romanization": "wan3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "面",
+          "romanization": "mian4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "来一碗面。",
+      "usage_note": "在成都面馆点菜，“来 nai2”体现 n/l 不分。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p31.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p32",
+      "theme_id": "cd_t7",
+      "theme": "吃饭点菜",
+      "characters": "来一杯茶。",
+      "romanization": "nai2 yi2 bei1 ca2",
+      "syllables": [
+        {
+          "character": "来",
+          "romanization": "nai2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "一",
+          "romanization": "yi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "杯",
+          "romanization": "bei1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "茶",
+          "romanization": "ca2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "来一杯茶。",
+      "usage_note": "茶馆点茶，“茶 ca2”为平舌 c。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p32.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p33",
+      "theme_id": "cd_t7",
+      "theme": "吃饭点菜",
+      "characters": "不要太辣。",
+      "romanization": "bu2 yao4 tai4 na2",
+      "syllables": [
+        {
+          "character": "不",
+          "romanization": "bu2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "要",
+          "romanization": "yao4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "太",
+          "romanization": "tai4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "辣",
+          "romanization": "na2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "不要太辣。",
+      "usage_note": "在成都吃饭控制辣度很实用，“辣 na2”为阳平。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p33.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p34",
+      "theme_id": "cd_t7",
+      "theme": "吃饭点菜",
+      "characters": "真好吃！",
+      "romanization": "zen1 hao3 ci2",
+      "syllables": [
+        {
+          "character": "真",
+          "romanization": "zen1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "吃",
+          "romanization": "ci2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "真好吃！",
+      "usage_note": "“真 zen1”和“吃 ci2”都是平舌音。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p34.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p35",
+      "theme_id": "cd_t7",
+      "theme": "吃饭点菜",
+      "characters": "麻烦帮我打包。",
+      "romanization": "ma2 fan2 bang1 ngo3 da3 bao1",
+      "syllables": [
+        {
+          "character": "麻",
+          "romanization": "ma2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "烦",
+          "romanization": "fan2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "帮",
+          "romanization": "bang1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "我",
+          "romanization": "ngo3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "打",
+          "romanization": "da3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "包",
+          "romanization": "bao1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "麻烦帮我打包。",
+      "usage_note": "吃不完打包带走时用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p35.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p36",
+      "theme_id": "cd_t8",
+      "theme": "买东西讲价",
+      "characters": "相因点嘛。",
+      "romanization": "xiang1 yin1 dian3 ma1",
+      "syllables": [
+        {
+          "character": "相",
+          "romanization": "xiang1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "因",
+          "romanization": "yin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "点",
+          "romanization": "dian3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "嘛",
+          "romanization": "ma1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "便宜一点嘛。",
+      "usage_note": "“相因 xiang1 yin1”是地道四川话“便宜”的意思。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p36.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p37",
+      "theme_id": "cd_t8",
+      "theme": "买东西讲价",
+      "characters": "可以试一下不？",
+      "romanization": "ko3 yi3 si4 yi2 ha4 bu2",
+      "syllables": [
+        {
+          "character": "可",
+          "romanization": "ko3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "以",
+          "romanization": "yi3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "试",
+          "romanization": "si4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "一",
+          "romanization": "yi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "下",
+          "romanization": "ha4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "不",
+          "romanization": "bu2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "可以试一下吗？",
+      "usage_note": "成都话口语里“一下”常说 yi2 ha4，“不”放句尾表疑问。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p37.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p38",
+      "theme_id": "cd_t8",
+      "theme": "买东西讲价",
+      "characters": "有小点的没得？",
+      "romanization": "you3 xiao3 dian3 di4 mei1 de2",
+      "syllables": [
+        {
+          "character": "有",
+          "romanization": "you3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "小",
+          "romanization": "xiao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "点",
+          "romanization": "dian3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "的",
+          "romanization": "di4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "没",
+          "romanization": "mei1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "得",
+          "romanization": "de2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "有小一点的没有？",
+      "usage_note": "“没得 mei1 de2”和“莫得”都表示“没有”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p38.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p39",
+      "theme_id": "cd_t8",
+      "theme": "买东西讲价",
+      "characters": "换一件看哈。",
+      "romanization": "huan4 yi2 jian4 kan4 ha3",
+      "syllables": [
+        {
+          "character": "换",
+          "romanization": "huan4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "一",
+          "romanization": "yi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "件",
+          "romanization": "jian4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "看",
+          "romanization": "kan4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "哈",
+          "romanization": "ha3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "换一件看看。",
+      "usage_note": "“看哈 kan4 ha3”是“看一下、看看”的口语说法。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p39.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p40",
+      "theme_id": "cd_t8",
+      "theme": "买东西讲价",
+      "characters": "收现金不？",
+      "romanization": "sou1 xian4 jin1 bu2",
+      "syllables": [
+        {
+          "character": "收",
+          "romanization": "sou1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "现",
+          "romanization": "xian4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "金",
+          "romanization": "jin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "不",
+          "romanization": "bu2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "收现金吗？",
+      "usage_note": "“收 sou1”平舌，句尾用“不”提问。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p40.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p41",
+      "theme_id": "cd_t9",
+      "theme": "打车问路",
+      "characters": "师傅，去火车站。",
+      "romanization": "si1 fu4 qie4 ho3 ce1 zan4",
+      "syllables": [
+        {
+          "character": "师",
+          "romanization": "si1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "傅",
+          "romanization": "fu4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "去",
+          "romanization": "qie4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "火",
+          "romanization": "ho3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "车",
+          "romanization": "ce1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "站",
+          "romanization": "zan4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "师傅，去火车站。",
+      "usage_note": "“火 ho3”无 u 介音，“车站 ce1 zan4”全平舌。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p41.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p42",
+      "theme_id": "cd_t9",
+      "theme": "打车问路",
+      "characters": "去机场。",
+      "romanization": "qie4 ji1 cang2",
+      "syllables": [
+        {
+          "character": "去",
+          "romanization": "qie4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "机",
+          "romanization": "ji1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "场",
+          "romanization": "cang2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "去机场。",
+      "usage_note": "“去”在成都话口语里常读 qie4。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p42.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p43",
+      "theme_id": "cd_t9",
+      "theme": "打车问路",
+      "characters": "前面左转。",
+      "romanization": "qian2 mian4 zo3 zuan3",
+      "syllables": [
+        {
+          "character": "前",
+          "romanization": "qian2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "面",
+          "romanization": "mian4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "左",
+          "romanization": "zo3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "转",
+          "romanization": "zuan3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "前面左转。",
+      "usage_note": "“转 zuan3”平舌，上声 53。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p43.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p44",
+      "theme_id": "cd_t9",
+      "theme": "打车问路",
+      "characters": "前面停一下。",
+      "romanization": "qian2 mian4 tin2 yi2 ha4",
+      "syllables": [
+        {
+          "character": "前",
+          "romanization": "qian2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "面",
+          "romanization": "mian4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "停",
+          "romanization": "tin2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "一",
+          "romanization": "yi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "下",
+          "romanization": "ha4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "前面停一下。",
+      "usage_note": "“停 tin2”读前鼻音 in，不读 ting。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p44.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p45",
+      "theme_id": "cd_t9",
+      "theme": "打车问路",
+      "characters": "地铁在哪儿？",
+      "romanization": "di4 tie2 zai4 nar3",
+      "syllables": [
+        {
+          "character": "地",
+          "romanization": "di4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "铁",
+          "romanization": "tie2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "在",
+          "romanization": "zai4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "哪儿",
+          "romanization": "nar3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "地铁在哪里？",
+      "usage_note": "“铁 tie2”由古入声归入阳平 21。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p45.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p46",
+      "theme_id": "cd_t10",
+      "theme": "家人朋友",
+      "characters": "这是我朋友。",
+      "romanization": "ze4 si4 ngo3 pong2 you3",
+      "syllables": [
+        {
+          "character": "这",
+          "romanization": "ze4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "是",
+          "romanization": "si4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "我",
+          "romanization": "ngo3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "朋",
+          "romanization": "pong2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "友",
+          "romanization": "you3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "这是我朋友。",
+      "usage_note": "“这是 ze4 si4”全平舌，“朋友”读 pong2 you3。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p46.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p47",
+      "theme_id": "cd_t10",
+      "theme": "家人朋友",
+      "characters": "爸爸妈妈好不？",
+      "romanization": "ba2 ba1 ma1 ma1 hao3 bu2",
+      "syllables": [
+        {
+          "character": "爸",
+          "romanization": "ba2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "爸",
+          "romanization": "ba1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "妈",
+          "romanization": "ma1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "妈",
+          "romanization": "ma1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "不",
+          "romanization": "bu2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "爸爸妈妈好吗？",
+      "usage_note": "“爸爸 ba2 ba1”第二字叠词变调为阴平。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p47.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p48",
+      "theme_id": "cd_t10",
+      "theme": "家人朋友",
+      "characters": "爷爷奶奶在屋头。",
+      "romanization": "ye2 ye1 nai3 nai2 zai4 wu2 tou2",
+      "syllables": [
+        {
+          "character": "爷",
+          "romanization": "ye2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "爷",
+          "romanization": "ye1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "奶",
+          "romanization": "nai3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "奶",
+          "romanization": "nai2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "在",
+          "romanization": "zai4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "屋",
+          "romanization": "wu2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "头",
+          "romanization": "tou2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "爷爷奶奶在家里。",
+      "usage_note": "“屋头 wu2 tou2”就是“家里”；“奶奶”叠词变调为 3+2。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p48.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p49",
+      "theme_id": "cd_t10",
+      "theme": "家人朋友",
+      "characters": "娃儿好乖哦。",
+      "romanization": "wa2 er1 hao3 guai1 o1",
+      "syllables": [
+        {
+          "character": "娃",
+          "romanization": "wa2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "儿",
+          "romanization": "er1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "乖",
+          "romanization": "guai1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "哦",
+          "romanization": "o1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "小孩真可爱/乖。",
+      "usage_note": "“娃儿”指小孩，儿化前为阳平时“儿”常变阴平；“乖”也常用来夸可爱漂亮。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p49.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p50",
+      "theme_id": "cd_t10",
+      "theme": "家人朋友",
+      "characters": "我同学来了。",
+      "romanization": "ngo3 tong2 xuo2 nai2 no3",
+      "syllables": [
+        {
+          "character": "我",
+          "romanization": "ngo3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "同",
+          "romanization": "tong2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "学",
+          "romanization": "xuo2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "来",
+          "romanization": "nai2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "了",
+          "romanization": "no3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "我同学来了。",
+      "usage_note": "“学 xuo2”由古入声归阳平，“来 nai2”n/l 不分。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p50.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p51",
+      "theme_id": "cd_t11",
+      "theme": "天气与健康",
+      "characters": "今天天气好。",
+      "romanization": "jin1 tian1 tian1 qi4 hao3",
+      "syllables": [
+        {
+          "character": "今",
+          "romanization": "jin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "天",
+          "romanization": "tian1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "天",
+          "romanization": "tian1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "气",
+          "romanization": "qi4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "今天天气很好。",
+      "usage_note": "聊天气的常用开场白。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p51.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p52",
+      "theme_id": "cd_t11",
+      "theme": "天气与健康",
+      "characters": "下雨了。",
+      "romanization": "xia4 yu3 no3",
+      "syllables": [
+        {
+          "character": "下",
+          "romanization": "xia4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "雨",
+          "romanization": "yu3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "了",
+          "romanization": "no3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "下雨了。",
+      "usage_note": "简洁自然的日常表达。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p52.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p53",
+      "theme_id": "cd_t11",
+      "theme": "天气与健康",
+      "characters": "今天好冷哦。",
+      "romanization": "jin1 tian1 hao3 nen3 o1",
+      "syllables": [
+        {
+          "character": "今",
+          "romanization": "jin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "天",
+          "romanization": "tian1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "冷",
+          "romanization": "nen3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "哦",
+          "romanization": "o1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "今天好冷啊。",
+      "usage_note": "“冷 nen3”体现 n/l 不分且无后鼻音 -ng。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p53.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p54",
+      "theme_id": "cd_t11",
+      "theme": "天气与健康",
+      "characters": "我头痛，感冒了。",
+      "romanization": "ngo3 tou2 tong4 gan3 mao4 no3",
+      "syllables": [
+        {
+          "character": "我",
+          "romanization": "ngo3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "头",
+          "romanization": "tou2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        },
+        {
+          "character": "痛",
+          "romanization": "tong4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "感",
+          "romanization": "gan3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "冒",
+          "romanization": "mao4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "了",
+          "romanization": "no3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "我头痛，感冒了。",
+      "usage_note": "不舒服时表达症状。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p54.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p55",
+      "theme_id": "cd_t11",
+      "theme": "天气与健康",
+      "characters": "多喝水，早点休息。",
+      "romanization": "do1 ho1 sui3 zao3 dian3 xiu1 xi2",
+      "syllables": [
+        {
+          "character": "多",
+          "romanization": "do1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "喝",
+          "romanization": "ho1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "水",
+          "romanization": "sui3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "早",
+          "romanization": "zao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "点",
+          "romanization": "dian3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "休",
+          "romanization": "xiu1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "息",
+          "romanization": "xi2",
+          "tone": 2,
+          "tone_name": "阳平",
+          "pitch": 21
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "多喝水，早点休息。",
+      "usage_note": "“喝 ho1”“水 sui3”平舌，“息 xi2”古入声归阳平。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p55.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p56",
+      "theme_id": "cd_t12",
+      "theme": "夸人与感叹",
+      "characters": "真好耍！",
+      "romanization": "zen1 hao3 sua3",
+      "syllables": [
+        {
+          "character": "真",
+          "romanization": "zen1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "耍",
+          "romanization": "sua3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "真好玩！",
+      "usage_note": "“好耍 hao3 sua3”是四川话“好玩”的地道说法。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p56.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p57",
+      "theme_id": "cd_t12",
+      "theme": "夸人与感叹",
+      "characters": "你好厉害！",
+      "romanization": "nyi3 hao3 ni4 hai4",
+      "syllables": [
+        {
+          "character": "你",
+          "romanization": "nyi3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "厉",
+          "romanization": "ni4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "害",
+          "romanization": "hai4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "你好厉害！",
+      "usage_note": "“厉 ni4”体现 n/l 不分。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p57.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p58",
+      "theme_id": "cd_t12",
+      "theme": "夸人与感叹",
+      "characters": "真高兴！",
+      "romanization": "zen1 gao1 xin4",
+      "syllables": [
+        {
+          "character": "真",
+          "romanization": "zen1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "高",
+          "romanization": "gao1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "兴",
+          "romanization": "xin4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "真高兴！",
+      "usage_note": "“兴 xin4”无后鼻音 -ng。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p58.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p59",
+      "theme_id": "cd_t12",
+      "theme": "夸人与感叹",
+      "characters": "好漂亮！",
+      "romanization": "hao3 piao4 niang4",
+      "syllables": [
+        {
+          "character": "好",
+          "romanization": "hao3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "漂",
+          "romanization": "piao4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        },
+        {
+          "character": "亮",
+          "romanization": "niang4",
+          "tone": 4,
+          "tone_name": "去声",
+          "pitch": 213
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "好漂亮！",
+      "usage_note": "“亮 niang4”n/l 不分，保留后鼻音 -ang。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p59.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p60",
+      "theme_id": "cd_t12",
+      "theme": "夸人与感叹",
+      "characters": "辛苦你了！",
+      "romanization": "xin1 ku3 nyi3 no3",
+      "syllables": [
+        {
+          "character": "辛",
+          "romanization": "xin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 55
+        },
+        {
+          "character": "苦",
+          "romanization": "ku3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "你",
+          "romanization": "nyi3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        },
+        {
+          "character": "了",
+          "romanization": "no3",
+          "tone": 3,
+          "tone_name": "上声",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "辛苦你了！",
+      "usage_note": "表达感谢和体谅。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/cd/phrases/p60.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Sichuanese Pinyin (m-s:)"
+      },
+      "sources": [
+        "Wiktionary Sichuanese Pinyin (m-s:)"
+      ],
+      "tone_type": "citation"
     }
   ],
   "audio_credit": {
@@ -2432,8 +4215,149 @@
     "source_url": "https://huggingface.co/ASLP-lab/M5-TTS",
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
-  }
+  },
+  "dialogues": [
+    {
+      "id": "cd_d1",
+      "title": "在面馆点菜",
+      "subtitle": "点餐、辣度、买单",
+      "lines": [
+        {
+          "speaker": "顾客",
+          "text": "老板，来一碗面。",
+          "rom": "nao3 ban3, nai2 yi2 wan3 mian4",
+          "meaning": "老板，来一碗面。",
+          "audio": "audio/cd/dialogues/d1_1.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "不要太辣，来一杯茶。",
+          "rom": "bu2 yao4 tai4 na2, nai2 yi2 bei1 ca2",
+          "meaning": "不要太辣，来一杯茶。",
+          "audio": "audio/cd/dialogues/d1_2.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "真好吃！老板，买单。",
+          "rom": "zen1 hao3 ci2! nao3 ban3, mai3 dan1",
+          "meaning": "真好吃！老板，结账。",
+          "audio": "audio/cd/dialogues/d1_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "cd_d2",
+      "title": "买东西讲价",
+      "subtitle": "问价、讲价、付款",
+      "lines": [
+        {
+          "speaker": "顾客",
+          "text": "这个咋个卖？",
+          "rom": "ze4 go4 za2 go4 mai4?",
+          "meaning": "这个怎么卖？",
+          "audio": "audio/cd/dialogues/d2_1.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "太贵了，相因点嘛。",
+          "rom": "tai4 gui4 no3, xiang1 yin1 dian3 ma1",
+          "meaning": "太贵了，便宜一点嘛。",
+          "audio": "audio/cd/dialogues/d2_2.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "要得，收现金不？",
+          "rom": "yao4 de2, sou1 xian4 jin1 bu2?",
+          "meaning": "好的，收现金吗？",
+          "audio": "audio/cd/dialogues/d2_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "cd_d3",
+      "title": "打车去火车站",
+      "subtitle": "报地址、指路、停车",
+      "lines": [
+        {
+          "speaker": "乘客",
+          "text": "师傅，去火车站。",
+          "rom": "si1 fu4, qie4 ho3 ce1 zan4",
+          "meaning": "师傅，去火车站。",
+          "audio": "audio/cd/dialogues/d3_1.mp3"
+        },
+        {
+          "speaker": "乘客",
+          "text": "前面左转，一直走。",
+          "rom": "qian2 mian4 zo3 zuan3, yi2 zi2 zou3",
+          "meaning": "前面左转，一直走。",
+          "audio": "audio/cd/dialogues/d3_2.mp3"
+        },
+        {
+          "speaker": "乘客",
+          "text": "前面停一下，谢谢！",
+          "rom": "qian2 mian4 tin2 yi2 ha4, xie4 xie4!",
+          "meaning": "前面停一下，谢谢！",
+          "audio": "audio/cd/dialogues/d3_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "cd_d4",
+      "title": "路上遇到朋友",
+      "subtitle": "打招呼、问近况、道别",
+      "lines": [
+        {
+          "speaker": "朋友",
+          "text": "你好！吃饭了莫得？",
+          "rom": "nyi3 hao3! ci2 fan4 no3 mo2 de2?",
+          "meaning": "你好！吃饭了没有？",
+          "audio": "audio/cd/dialogues/d4_1.mp3"
+        },
+        {
+          "speaker": "我",
+          "text": "最近咋个样？爸爸妈妈好不？",
+          "rom": "zui4 jin4 za2 go4 yang4? ba2 ba1 ma1 ma1 hao3 bu2?",
+          "meaning": "最近怎么样？爸爸妈妈好吗？",
+          "audio": "audio/cd/dialogues/d4_2.mp3"
+        },
+        {
+          "speaker": "朋友",
+          "text": "都好，慢走，明天见！",
+          "rom": "dou1 hao3, man4 zou3, min2 tian1 jian4!",
+          "meaning": "都好，慢走，明天见！",
+          "audio": "audio/cd/dialogues/d4_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "cd_d5",
+      "title": "关心朋友",
+      "subtitle": "聊天气、感冒、安慰",
+      "lines": [
+        {
+          "speaker": "朋友",
+          "text": "今天好冷哦，下雨了。",
+          "rom": "jin1 tian1 hao3 nen3 o1, xia4 yu3 no3",
+          "meaning": "今天好冷啊，下雨了。",
+          "audio": "audio/cd/dialogues/d5_1.mp3"
+        },
+        {
+          "speaker": "我",
+          "text": "我头痛，感冒了。",
+          "rom": "ngo3 tou2 tong4, gan3 mao4 no3",
+          "meaning": "我头痛，感冒了。",
+          "audio": "audio/cd/dialogues/d5_2.mp3"
+        },
+        {
+          "speaker": "朋友",
+          "text": "莫慌，多喝水，早点休息。",
+          "rom": "mo2 huang1, do1 ho1 sui3, zao3 dian3 xiu1 xi2",
+          "meaning": "别急，多喝水，早点休息。",
+          "audio": "audio/cd/dialogues/d5_3.mp3"
+        }
+      ]
+    }
+  ]
 };
-  if (typeof module !== "undefined" && module.exports) module.exports = DATA;
-  else root.CD_DATA = DATA;
-})(typeof globalThis !== "undefined" ? globalThis : this);
+if (typeof window !== "undefined") window.CD_DATA = CD_DATA;
+if (typeof module !== "undefined") module.exports = CD_DATA;

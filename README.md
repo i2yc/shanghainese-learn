@@ -6,15 +6,15 @@ Switch between dialects from the top switcher on the home, phrases, or 我的 sc
 
 ## Dialects
 
-- **上海话**: six pronunciation lessons (Wugniu romanization 吴语学堂拼音 with citation tones 1 阴平, 5 阴去, 6 阳去, 7 阴入, 8 阳入, 0 轻声; final `q` = glottal stop), 30 daily phrases in six themes, listening + text drills, theme quizzes, and five-box Leitner spaced repetition.
-- **成都话**: six pronunciation lessons comparing Chengdu's four tones (1 阴平 55, 2 阳平 21, 3 上声 53, 4 去声 213; Middle Chinese 入声 merged into 阳平) with Mandarin, plus flat/retroflex merger, n/l merger, in/ing & en/eng mergers, f/h shifts, and tone sandhi; 30 everyday Chengdu phrases in six themes transcribed in Wiktionary Sichuanese Pinyin (四川话拼音), listening + text drills, theme quizzes, and five-box Leitner spaced repetition.
+- **上海话**: six pronunciation lessons (Wugniu romanization 吴语学堂拼音 with citation tones 1 阴平, 5 阴去, 6 阳去, 7 阴入, 8 阳入, 0 轻声; final `q` = glottal stop), 60 daily phrases in six themes, listening + text drills, theme quizzes, and five-box Leitner spaced repetition.
+- **成都话**: six pronunciation lessons comparing Chengdu's four tones (1 阴平 55, 2 阳平 21, 3 上声 53, 4 去声 213; Middle Chinese 入声 merged into 阳平) with Mandarin, plus flat/retroflex merger, n/l merger, in/ing & en/eng mergers, f/h shifts, and tone sandhi; 60 everyday Chengdu phrases in six themes transcribed in Wiktionary Sichuanese Pinyin (四川话拼音), listening + text drills, theme quizzes, and five-box Leitner spaced repetition.
 
 ## Audio
 
 Normal-speed pronunciation clips are bundled as static MP3 files (playable in iPhone Safari). **播放发音** plays at 1×; **慢速播放** plays the same file at 0.7× with pitch preserved (`preservesPitch`). All clips are labeled **AI 合成语音** (synthesized speech, not native recordings).
 
-- **上海话** (`audio/phrases/p01.mp3`–`p30.mp3`, `audio/lessons/`): generated with the public [CjangCjengh Shanghainese TTS](https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS) VITS demo. The author prohibits commercial use of the models and their derivatives ([license note](https://github.com/CjangCjengh/TTSModels)). Used here only as a free, non-commercial learning aid.
-- **成都话** (`audio/cd/phrases/p01.mp3`–`p30.mp3`, `audio/cd/lessons/`): generated locally with [ASLP-lab/M5-TTS](https://huggingface.co/ASLP-lab/M5-TTS) (`--lang Chinese --accent chuan`), licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- **上海话** (`audio/phrases/p01.mp3`–`p60.mp3`, `audio/lessons/`): generated with the public [CjangCjengh Shanghainese TTS](https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS) VITS demo. The author prohibits commercial use of the models and their derivatives ([license note](https://github.com/CjangCjengh/TTSModels)). Used here only as a free, non-commercial learning aid.
+- **成都话** (`audio/cd/phrases/p01.mp3`–`p60.mp3`, `audio/cd/lessons/`): generated locally with [ASLP-lab/M5-TTS](https://huggingface.co/ASLP-lab/M5-TTS) (`--lang Chinese --accent chuan`), licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 Credits and license notes are also shown on the **我的** screen. The app makes no runtime network or speech-service calls.
 
@@ -28,3 +28,7 @@ By Judy Builds Apps.
 
 - Unit tests: `node test/unit.test.js`
 - Headless browser test: `node test/e2e.js [url]`
+
+## 日常练习
+
+支持四种练习模式：听音选意思、看普通话选方言、本机跟读录音对比（不上传）以及 5 组 3 句情景对话。

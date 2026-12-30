@@ -1,5 +1,5 @@
-(function (root) {
-  const DATA = {
+/* Dialect dataset */
+const SH_DATA = {
   "version": 1,
   "title": "上海话入门",
   "variety": "上海话（中派、新派市区上海话）",
@@ -36,6 +36,36 @@
     {
       "id": "t6",
       "name": "日常交流与求助"
+    },
+    {
+      "id": "t7",
+      "name": "吃饭点菜",
+      "subtitle": "点单、口味、打包"
+    },
+    {
+      "id": "t8",
+      "name": "买东西讲价",
+      "subtitle": "讲价、试穿、付款"
+    },
+    {
+      "id": "t9",
+      "name": "打车问路",
+      "subtitle": "目的地、转弯、停车"
+    },
+    {
+      "id": "t10",
+      "name": "家人朋友",
+      "subtitle": "介绍、称呼、寒暄"
+    },
+    {
+      "id": "t11",
+      "name": "天气与健康",
+      "subtitle": "冷热下雨、看病休息"
+    },
+    {
+      "id": "t12",
+      "name": "夸人与感叹",
+      "subtitle": "夸赞、开心、致谢"
     }
   ],
   "phrases": [
@@ -1773,6 +1803,1799 @@
         "https://en.wiktionary.org/wiki/%E5%85%88",
         "https://en.wiktionary.org/wiki/%E4%BA%86"
       ]
+    },
+    {
+      "id": "p31",
+      "theme_id": "t7",
+      "theme": "吃饭点菜",
+      "characters": "来一碗面。",
+      "romanization": "le6 iq7 uoe5 mi6",
+      "syllables": [
+        {
+          "character": "来",
+          "romanization": "le6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "碗",
+          "romanization": "uoe5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "面",
+          "romanization": "mi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "来一碗面。",
+      "usage_note": "点餐最常用，“面”读 mi6。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p31.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p32",
+      "theme_id": "t7",
+      "theme": "吃饭点菜",
+      "characters": "来一杯茶。",
+      "romanization": "le6 iq7 pe1 zo6",
+      "syllables": [
+        {
+          "character": "来",
+          "romanization": "le6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "杯",
+          "romanization": "pe1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "茶",
+          "romanization": "zo6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "来一杯茶。",
+      "usage_note": "“茶”读 zo6，阳去调。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p32.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p33",
+      "theme_id": "t7",
+      "theme": "吃饭点菜",
+      "characters": "覅辣。",
+      "romanization": "viau6 laq8",
+      "syllables": [
+        {
+          "character": "覅",
+          "romanization": "viau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "辣",
+          "romanization": "laq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "不要辣。",
+      "usage_note": "“覅 viau6”是“不要”，“辣 laq8”为阳入声。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p33.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p34",
+      "theme_id": "t7",
+      "theme": "吃饭点菜",
+      "characters": "老好吃个！",
+      "romanization": "lau6 hau5 chiq7 geq8",
+      "syllables": [
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "好",
+          "romanization": "hau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "吃",
+          "romanization": "chiq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "非常好吃！",
+      "usage_note": "上海话里“老”常表示“很、非常”，“个 geq8”作语气助词。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p34.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p35",
+      "theme_id": "t7",
+      "theme": "吃饭点菜",
+      "characters": "麻烦侬帮我打包。",
+      "romanization": "mo6 ve6 non6 paon1 ngu6 ta5 pau1",
+      "syllables": [
+        {
+          "character": "麻",
+          "romanization": "mo6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "烦",
+          "romanization": "ve6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "侬",
+          "romanization": "non6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "帮",
+          "romanization": "paon1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "我",
+          "romanization": "ngu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "打",
+          "romanization": "ta5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "包",
+          "romanization": "pau1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "麻烦你帮我打包。",
+      "usage_note": "吃完带走时礼貌的说法。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p35.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p36",
+      "theme_id": "t8",
+      "theme": "买东西讲价",
+      "characters": "便宜一点好伐？",
+      "romanization": "bi6 gni6 iq7 ti5 hau5 va0",
+      "syllables": [
+        {
+          "character": "便",
+          "romanization": "bi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "宜",
+          "romanization": "gni6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "点",
+          "romanization": "ti5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "好",
+          "romanization": "hau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "伐",
+          "romanization": "va0",
+          "tone": 0,
+          "tone_name": "轻声",
+          "pitch": 0
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "便宜一点好吗？",
+      "usage_note": "“便宜”读 bi6 gni6，句尾加“好伐”语气更柔和。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p36.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p37",
+      "theme_id": "t8",
+      "theme": "买东西讲价",
+      "characters": "可以试一下伐？",
+      "romanization": "khu5 i5 sy5 iq7 gho6 va0",
+      "syllables": [
+        {
+          "character": "可",
+          "romanization": "khu5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "以",
+          "romanization": "i5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "试",
+          "romanization": "sy5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "下",
+          "romanization": "gho6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "伐",
+          "romanization": "va0",
+          "tone": 0,
+          "tone_name": "轻声",
+          "pitch": 0
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "可以试一下吗？",
+      "usage_note": "买衣服或试吃时常用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p37.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p38",
+      "theme_id": "t8",
+      "theme": "买东西讲价",
+      "characters": "有小一点个伐？",
+      "romanization": "yeu6 shiau5 iq7 ti5 geq8 va0",
+      "syllables": [
+        {
+          "character": "有",
+          "romanization": "yeu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "小",
+          "romanization": "shiau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "点",
+          "romanization": "ti5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "伐",
+          "romanization": "va0",
+          "tone": 0,
+          "tone_name": "轻声",
+          "pitch": 0
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "有小一点的吗？",
+      "usage_note": "选尺码或分量时很实用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p38.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p39",
+      "theme_id": "t8",
+      "theme": "买东西讲价",
+      "characters": "换个颜色。",
+      "romanization": "woe6 geq8 nge6 seq7",
+      "syllables": [
+        {
+          "character": "换",
+          "romanization": "woe6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "颜",
+          "romanization": "nge6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "色",
+          "romanization": "seq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "换一个颜色。",
+      "usage_note": "“颜色”读 nge6 seq7，“色”为阴入。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p39.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p40",
+      "theme_id": "t8",
+      "theme": "买东西讲价",
+      "characters": "收现金伐？",
+      "romanization": "seu1 yi6 cin1 va0",
+      "syllables": [
+        {
+          "character": "收",
+          "romanization": "seu1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "现",
+          "romanization": "yi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "金",
+          "romanization": "cin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "伐",
+          "romanization": "va0",
+          "tone": 0,
+          "tone_name": "轻声",
+          "pitch": 0
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "收现金吗？",
+      "usage_note": "“现”读 yi6，和“现在 yi6 ze6”相同。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p40.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p41",
+      "theme_id": "t9",
+      "theme": "打车问路",
+      "characters": "师傅，去外滩。",
+      "romanization": "sy1 vu6 chi5 nga6 the1",
+      "syllables": [
+        {
+          "character": "师",
+          "romanization": "sy1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "傅",
+          "romanization": "vu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "去",
+          "romanization": "chi5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "外",
+          "romanization": "nga6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "滩",
+          "romanization": "the1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "师傅，去外滩。",
+      "usage_note": "打车报地标，“外滩”读 nga6 the1。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p41.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p42",
+      "theme_id": "t9",
+      "theme": "打车问路",
+      "characters": "去火车站。",
+      "romanization": "chi5 hu5 tsho1 ze6",
+      "syllables": [
+        {
+          "character": "去",
+          "romanization": "chi5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "火",
+          "romanization": "hu5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "车",
+          "romanization": "tsho1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "站",
+          "romanization": "ze6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "去火车站。",
+      "usage_note": "“火车站”读 hu5 tsho1 ze6。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p42.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p43",
+      "theme_id": "t9",
+      "theme": "打车问路",
+      "characters": "前头左转弯。",
+      "romanization": "zhi6 deu6 tsu5 tsoe5 ue1",
+      "syllables": [
+        {
+          "character": "前",
+          "romanization": "zhi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "头",
+          "romanization": "deu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "左",
+          "romanization": "tsu5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "转",
+          "romanization": "tsoe5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "弯",
+          "romanization": "ue1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "前面左转。",
+      "usage_note": "“前头 zhi6 deu6”表示“前面”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p43.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p44",
+      "theme_id": "t9",
+      "theme": "打车问路",
+      "characters": "辣前头停一歇。",
+      "romanization": "laq8 zhi6 deu6 din6 iq7 shiq7",
+      "syllables": [
+        {
+          "character": "辣",
+          "romanization": "laq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "前",
+          "romanization": "zhi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "头",
+          "romanization": "deu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "停",
+          "romanization": "din6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "一",
+          "romanization": "iq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "歇",
+          "romanization": "shiq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "在前面停一下。",
+      "usage_note": "“辣”相当于“在”，“一歇”表示“一会儿/一下”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p44.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p45",
+      "theme_id": "t9",
+      "theme": "打车问路",
+      "characters": "地铁辣何里？",
+      "romanization": "di6 thiq7 laq8 gha6 li6",
+      "syllables": [
+        {
+          "character": "地",
+          "romanization": "di6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "铁",
+          "romanization": "thiq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "辣",
+          "romanization": "laq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "何",
+          "romanization": "gha6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "里",
+          "romanization": "li6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "地铁在哪里？",
+      "usage_note": "“何里 gha6 li6”就是“哪里”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p45.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p46",
+      "theme_id": "t10",
+      "theme": "家人朋友",
+      "characters": "伊是我朋友。",
+      "romanization": "yi6 zy6 ngu6 ban6 yeu6",
+      "syllables": [
+        {
+          "character": "伊",
+          "romanization": "yi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "是",
+          "romanization": "zy6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "我",
+          "romanization": "ngu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "朋",
+          "romanization": "ban6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "友",
+          "romanization": "yeu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "他/她是我朋友。",
+      "usage_note": "上海话第三人称单数用“伊 yi6”，不分男女。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p46.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p47",
+      "theme_id": "t10",
+      "theme": "家人朋友",
+      "characters": "爸爸妈妈好伐？",
+      "romanization": "pa1 pa1 ma1 ma1 hau5 va0",
+      "syllables": [
+        {
+          "character": "爸",
+          "romanization": "pa1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "爸",
+          "romanization": "pa1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "妈",
+          "romanization": "ma1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "妈",
+          "romanization": "ma1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "好",
+          "romanization": "hau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "伐",
+          "romanization": "va0",
+          "tone": 0,
+          "tone_name": "轻声",
+          "pitch": 0
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "爸爸妈妈好吗？",
+      "usage_note": "见到熟人问候长辈很常用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p47.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p48",
+      "theme_id": "t10",
+      "theme": "家人朋友",
+      "characters": "阿公阿婆辣屋里。",
+      "romanization": "aq7 kon1 aq7 bu6 laq8 oq7 li6",
+      "syllables": [
+        {
+          "character": "阿",
+          "romanization": "aq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "公",
+          "romanization": "kon1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "阿",
+          "romanization": "aq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "婆",
+          "romanization": "bu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "辣",
+          "romanization": "laq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "屋",
+          "romanization": "oq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "里",
+          "romanization": "li6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "爷爷奶奶在家里。",
+      "usage_note": "“屋里 oq7 li6”表示“家里”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p48.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p49",
+      "theme_id": "t10",
+      "theme": "家人朋友",
+      "characters": "小囡老乖个。",
+      "romanization": "shiau5 noe6 lau6 kua1 geq8",
+      "syllables": [
+        {
+          "character": "小",
+          "romanization": "shiau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "囡",
+          "romanization": "noe6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "乖",
+          "romanization": "kua1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "小孩很乖。",
+      "usage_note": "“小囡 shiau5 noe6”是上海话里对小孩的亲切称呼。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p49.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p50",
+      "theme_id": "t10",
+      "theme": "家人朋友",
+      "characters": "我同事来勒。",
+      "romanization": "ngu6 don6 zy6 le6 leq8",
+      "syllables": [
+        {
+          "character": "我",
+          "romanization": "ngu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "同",
+          "romanization": "don6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "事",
+          "romanization": "zy6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "来",
+          "romanization": "le6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "勒",
+          "romanization": "leq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "我同事来了。",
+      "usage_note": "“同事”读 don6 zy6。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p50.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p51",
+      "theme_id": "t11",
+      "theme": "天气与健康",
+      "characters": "今朝天气老好。",
+      "romanization": "cin1 tsau1 thi1 chi5 lau6 hau5",
+      "syllables": [
+        {
+          "character": "今",
+          "romanization": "cin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "朝",
+          "romanization": "tsau1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "天",
+          "romanization": "thi1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "气",
+          "romanization": "chi5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "好",
+          "romanization": "hau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "今天天气很好。",
+      "usage_note": "“今朝 cin1 tsau1”就是“今天”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p51.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p52",
+      "theme_id": "t11",
+      "theme": "天气与健康",
+      "characters": "外面落雨勒。",
+      "romanization": "nga6 mi6 loq8 yu6 leq8",
+      "syllables": [
+        {
+          "character": "外",
+          "romanization": "nga6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "面",
+          "romanization": "mi6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "落",
+          "romanization": "loq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        },
+        {
+          "character": "雨",
+          "romanization": "yu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "勒",
+          "romanization": "leq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "外面下雨了。",
+      "usage_note": "上海话“下雨”说“落雨 loq8 yu6”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p52.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p53",
+      "theme_id": "t11",
+      "theme": "天气与健康",
+      "characters": "今朝老冷个。",
+      "romanization": "cin1 tsau1 lau6 lan6 geq8",
+      "syllables": [
+        {
+          "character": "今",
+          "romanization": "cin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "朝",
+          "romanization": "tsau1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "冷",
+          "romanization": "lan6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "今天很冷。",
+      "usage_note": "“冷”读 lan6。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p53.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p54",
+      "theme_id": "t11",
+      "theme": "天气与健康",
+      "characters": "我头痛，感冒勒。",
+      "romanization": "ngu6 deu6 thon5 koe5 mau6 leq8",
+      "syllables": [
+        {
+          "character": "我",
+          "romanization": "ngu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "头",
+          "romanization": "deu6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "痛",
+          "romanization": "thon5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "感",
+          "romanization": "koe5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "冒",
+          "romanization": "mau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "勒",
+          "romanization": "leq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "我头痛，感冒了。",
+      "usage_note": "看病或请假时描述症状。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p54.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p55",
+      "theme_id": "t11",
+      "theme": "天气与健康",
+      "characters": "多喝水，早点休息。",
+      "romanization": "tu1 heq7 sy5 tsau5 ti5 shieu1 shiq7",
+      "syllables": [
+        {
+          "character": "多",
+          "romanization": "tu1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "喝",
+          "romanization": "heq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "水",
+          "romanization": "sy5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "早",
+          "romanization": "tsau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "点",
+          "romanization": "ti5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "休",
+          "romanization": "shieu1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "息",
+          "romanization": "shiq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "多喝水，早点休息。",
+      "usage_note": "关心生病朋友的常用句。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p55.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p56",
+      "theme_id": "t12",
+      "theme": "夸人与感叹",
+      "characters": "老灵光个！",
+      "romanization": "lau6 lin6 kuaon1 geq8",
+      "syllables": [
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "灵",
+          "romanization": "lin6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "光",
+          "romanization": "kuaon1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "真棒 / 真灵！",
+      "usage_note": "“灵光”是地道上海夸人词，可夸人聪明、办法好或东西好用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p56.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p57",
+      "theme_id": "t12",
+      "theme": "夸人与感叹",
+      "characters": "侬真结棍！",
+      "romanization": "non6 tsen1 ciq7 kuen5",
+      "syllables": [
+        {
+          "character": "侬",
+          "romanization": "non6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "真",
+          "romanization": "tsen1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "结",
+          "romanization": "ciq7",
+          "tone": 7,
+          "tone_name": "阴入",
+          "pitch": 55
+        },
+        {
+          "character": "棍",
+          "romanization": "kuen5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "你真厉害！",
+      "usage_note": "“结棍 ciq7 kuen5”表示非常厉害、能干。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p57.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p58",
+      "theme_id": "t12",
+      "theme": "夸人与感叹",
+      "characters": "交关开心！",
+      "romanization": "ciau1 kue1 khe1 shin1",
+      "syllables": [
+        {
+          "character": "交",
+          "romanization": "ciau1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "关",
+          "romanization": "kue1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "开",
+          "romanization": "khe1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "心",
+          "romanization": "shin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "非常开心！",
+      "usage_note": "“交关 ciau1 kue1”意为“非常、很”。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p58.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p59",
+      "theme_id": "t12",
+      "theme": "夸人与感叹",
+      "characters": "老漂亮个！",
+      "romanization": "lau6 phiau5 lian6 geq8",
+      "syllables": [
+        {
+          "character": "老",
+          "romanization": "lau6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "漂",
+          "romanization": "phiau5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "亮",
+          "romanization": "lian6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "个",
+          "romanization": "geq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "很漂亮！",
+      "usage_note": "夸人或夸衣服、风景都适用。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p59.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
+    },
+    {
+      "id": "p60",
+      "theme_id": "t12",
+      "theme": "夸人与感叹",
+      "characters": "辛苦侬勒！",
+      "romanization": "shin1 khu5 non6 leq8",
+      "syllables": [
+        {
+          "character": "辛",
+          "romanization": "shin1",
+          "tone": 1,
+          "tone_name": "阴平",
+          "pitch": 53
+        },
+        {
+          "character": "苦",
+          "romanization": "khu5",
+          "tone": 5,
+          "tone_name": "阴去",
+          "pitch": 334
+        },
+        {
+          "character": "侬",
+          "romanization": "non6",
+          "tone": 6,
+          "tone_name": "阳去",
+          "pitch": 113
+        },
+        {
+          "character": "勒",
+          "romanization": "leq8",
+          "tone": 8,
+          "tone_name": "阳入",
+          "pitch": 12
+        }
+      ],
+      "sandhi_pitch": null,
+      "meaning": "辛苦你了！",
+      "usage_note": "向帮忙的人表达感谢。",
+      "audio": {
+        "status": "ready",
+        "normal_path": "audio/phrases/p60.mp3",
+        "label": "AI 合成语音"
+      },
+      "verification": {
+        "status": "verified",
+        "note": "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      },
+      "sources": [
+        "Wiktionary Wu (sh:) + CjangCjengh lexicon"
+      ],
+      "tone_type": "citation"
     }
   ],
   "lessons": [
@@ -2656,8 +4479,149 @@
     "label": "AI 合成语音",
     "source": "CjangCjengh Shanghainese TTS",
     "license": "non-commercial"
-  }
+  },
+  "dialogues": [
+    {
+      "id": "sh_d1",
+      "title": "在面馆点菜",
+      "subtitle": "点餐、忌口、结账",
+      "lines": [
+        {
+          "speaker": "顾客",
+          "text": "请问，来一碗面。",
+          "rom": "chin5 men6, le6 iq7 uoe5 mi6",
+          "meaning": "请问，来一碗面。",
+          "audio": "audio/dialogues/d1_1.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "覅辣，谢谢侬。",
+          "rom": "viau6 laq8, zhia6 zhia6 non6",
+          "meaning": "不要辣，谢谢你。",
+          "audio": "audio/dialogues/d1_2.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "老好吃个！结账，谢谢。",
+          "rom": "lau6 hau5 chiq7 geq8! ciq7 tsan5, zhia6 zhia6",
+          "meaning": "非常好吃！结账，谢谢。",
+          "audio": "audio/dialogues/d1_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sh_d2",
+      "title": "买东西讲价",
+      "subtitle": "问价、还价、付款",
+      "lines": [
+        {
+          "speaker": "顾客",
+          "text": "几钿？",
+          "rom": "ci5 di6?",
+          "meaning": "多少钱？",
+          "audio": "audio/dialogues/d2_1.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "忒贵勒，便宜一点好伐？",
+          "rom": "theq7 ciu5 leq8, bi6 gni6 iq7 ti5 hau5 va0?",
+          "meaning": "太贵了，便宜一点好吗？",
+          "audio": "audio/dialogues/d2_2.mp3"
+        },
+        {
+          "speaker": "顾客",
+          "text": "好个，收现金伐？",
+          "rom": "hau5 geq8, seu1 yi6 cin1 va0?",
+          "meaning": "好的，收现金吗？",
+          "audio": "audio/dialogues/d2_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sh_d3",
+      "title": "打车去外滩",
+      "subtitle": "报地址、指路、下车",
+      "lines": [
+        {
+          "speaker": "乘客",
+          "text": "师傅，去外滩。",
+          "rom": "sy1 vu6, chi5 nga6 the1",
+          "meaning": "师傅，去外滩。",
+          "audio": "audio/dialogues/d3_1.mp3"
+        },
+        {
+          "speaker": "乘客",
+          "text": "前头左转弯。",
+          "rom": "zhi6 deu6 tsu5 tsoe5 ue1",
+          "meaning": "前面左转。",
+          "audio": "audio/dialogues/d3_2.mp3"
+        },
+        {
+          "speaker": "乘客",
+          "text": "辣前头停一歇，谢谢侬。",
+          "rom": "laq8 zhi6 deu6 din6 iq7 shiq7, zhia6 zhia6 non6",
+          "meaning": "在前面停一下，谢谢你。",
+          "audio": "audio/dialogues/d3_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sh_d4",
+      "title": "路上碰到邻居",
+      "subtitle": "寒暄、问候家人、道别",
+      "lines": [
+        {
+          "speaker": "邻居",
+          "text": "侬好！饭吃过了伐？",
+          "rom": "non6 hau5! ve6 chiq7 ku5 leq8 va0?",
+          "meaning": "你好！吃过饭了吗？",
+          "audio": "audio/dialogues/d4_1.mp3"
+        },
+        {
+          "speaker": "我",
+          "text": "我蛮好，爸爸妈妈好伐？",
+          "rom": "ngu6 me1 hau5, pa1 pa1 ma1 ma1 hau5 va0?",
+          "meaning": "我很好，爸爸妈妈好吗？",
+          "audio": "audio/dialogues/d4_2.mp3"
+        },
+        {
+          "speaker": "邻居",
+          "text": "阿公阿婆辣屋里，再会！",
+          "rom": "aq7 kon1 aq7 bu6 laq8 oq7 li6, tse1 we6!",
+          "meaning": "爷爷奶奶在家里，再见！",
+          "audio": "audio/dialogues/d4_3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sh_d5",
+      "title": "关心朋友身体",
+      "subtitle": "聊天气、感冒、叮嘱",
+      "lines": [
+        {
+          "speaker": "朋友",
+          "text": "今朝老冷个，外面落雨勒。",
+          "rom": "cin1 tsau1 lau6 lan6 geq8, nga6 mi6 loq8 yu6 leq8",
+          "meaning": "今天很冷，外面下雨了。",
+          "audio": "audio/dialogues/d5_1.mp3"
+        },
+        {
+          "speaker": "我",
+          "text": "我头痛，感冒勒。",
+          "rom": "ngu6 deu6 thon5, koe5 mau6 leq8",
+          "meaning": "我头痛，感冒了。",
+          "audio": "audio/dialogues/d5_2.mp3"
+        },
+        {
+          "speaker": "朋友",
+          "text": "多喝水，早点休息。",
+          "rom": "tu1 heq7 sy5, tsau5 ti5 shieu1 shiq7",
+          "meaning": "多喝水，早点休息。",
+          "audio": "audio/dialogues/d5_3.mp3"
+        }
+      ]
+    }
+  ]
 };
-  if (typeof module !== "undefined" && module.exports) module.exports = DATA;
-  else root.SH_DATA = DATA;
-})(typeof globalThis !== "undefined" ? globalThis : this);
+if (typeof window !== "undefined") window.SH_DATA = SH_DATA;
+if (typeof module !== "undefined") module.exports = SH_DATA;

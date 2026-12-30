@@ -41,7 +41,7 @@
     return {
       version: 1,
       onboarded: false,
-      settings: { dailyGoal: 5, showPinyin: true },
+      settings: { dailyGoal: 5, showPinyin: false },
       lessons: {},        // lessonId -> { started: bool, completed: bool, best: number, total: number }
       learned: {},        // phraseId -> { learnedDay, learnedAt }
       cards: {},          // phraseId -> { phrase_id, box, due_date, last_reviewed_at, reviews, lapses }
@@ -70,6 +70,7 @@
       version: 2,
       activeDialect: "sh",
       onboarded: false,
+      pinyinDefaultMigrated: true,
       dialects: {
         sh: defaultState(),
         cd: defaultState(),
@@ -83,15 +84,22 @@
     if (raw.version === 2 && raw.dialects && typeof raw.dialects === "object") {
       if (DIALECT_IDS.includes(raw.activeDialect)) r.activeDialect = raw.activeDialect;
       for (const id of DIALECT_IDS) r.dialects[id] = normalizeState(raw.dialects[id]);
+      if (!raw.pinyinDefaultMigrated) {
+        // One-time migration: turn 显示拼音 off once; user turning it back on sticks.
+        for (const id of DIALECT_IDS) r.dialects[id].settings.showPinyin = false;
+      }
+      r.pinyinDefaultMigrated = true;
       r.onboarded = !!(raw.onboarded || r.dialects.sh.onboarded || r.dialects.cd.onboarded);
       return r;
     }
     // Migrate legacy v1 single-dialect Shanghainese state without losing any progress.
     const sh = normalizeState(raw);
+    sh.settings.showPinyin = false;
     const cd = defaultState();
-    cd.settings = { dailyGoal: sh.settings.dailyGoal, showPinyin: sh.settings.showPinyin };
+    cd.settings = { dailyGoal: sh.settings.dailyGoal, showPinyin: false };
     r.activeDialect = "sh";
     r.onboarded = sh.onboarded;
+    r.pinyinDefaultMigrated = true;
     r.dialects.sh = sh;
     r.dialects.cd = cd;
     return r;
@@ -252,13 +260,21 @@
 
   function sessionDone(session) { return session.index >= session.queue.length; }
 
+  // Feed a wrong practice answer back into Leitner as "forgot", ONLY if the phrase is already learned.
+  function recordPracticeWrong(state, phraseId, today, now) {
+    if (!state.learned[phraseId] || !state.cards[phraseId]) return false;
+    state.cards[phraseId] = gradeCard(state.cards[phraseId], "forgot", today, now);
+    markActivity(state, today);
+    return true;
+  }
+
   const api = {
     INTERVALS, GRADES, GRADE_LABELS, BATCH_SIZE, STORAGE_KEY, DIALECT_IDS,
     dayKey, parseDay, addDays, daysBetween,
     defaultState, normalizeState, defaultRootState, normalizeRootState, markActivity, learnPhrase,
     nextBox, previewGrade, gradeCard, isDue, dueCards, dueTomorrow, directionFor,
     isMastered, boxCounts, stats, newLearnedOn, streak,
-    buildSession, buildPractice, answerSession, sessionDone,
+    buildSession, buildPractice, answerSession, sessionDone, recordPracticeWrong,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SH_LOGIC = api;

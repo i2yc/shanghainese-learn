@@ -2641,10 +2641,12 @@ const XA_DATA = {
     }
   ],
   "audio_credit": {
-    "provider": "OpenBMB VoxCPM2",
-    "url": "https://huggingface.co/openbmb/VoxCPM2",
+    "provider": "FunAudioLLM Fun-CosyVoice3-0.5B-2512",
+    "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
     "license": "Apache-2.0（实验性 AI 合成语音）",
-    "note": "西安话音频由开源模型 openbmb/VoxCPM2（2B 参数，Apache-2.0）在本地合成，属于实验性 AI 合成语音，个别字调可能偏向普通话，建议结合母语者发音对照。"
+    "reference": "https://commons.wikimedia.org/wiki/File:Zh,_cmn,_zgyu,_Dàlì_Dialect_(Xicheng),_维基百科,_自由的百科全书.ogg",
+    "reference_license": "CC0",
+    "note": "西安话音频由 Fun-CosyVoice3（Apache-2.0）以 Commons 大荔西城话 CC0 录音为参考音色合成，属于实验性 AI 合成语音。"
   },
   "dialogues": [
     {

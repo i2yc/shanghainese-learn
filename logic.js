@@ -8,7 +8,7 @@
   const GRADE_LABELS = { forgot: "忘记了", hard: "有点难", good: "记得", easy: "很熟" };
   const BATCH_SIZE = 20;
   const STORAGE_KEY = "shanghainese-learn-v1";
-  const DIALECT_IDS = ["sh", "cd", "cs"];
+  const DIALECT_IDS = ["sh", "cd", "cs", "xa"];
 
   function pad(n) { return String(n).padStart(2, "0"); }
 
@@ -75,6 +75,7 @@
         sh: defaultState(),
         cd: defaultState(),
         cs: defaultState(),
+        xa: defaultState(),
       },
     };
   }
@@ -104,6 +105,7 @@
     r.dialects.sh = sh;
     r.dialects.cd = cd;
     r.dialects.cs = defaultState();
+    r.dialects.xa = defaultState();
     return r;
   }
 

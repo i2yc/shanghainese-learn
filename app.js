@@ -47,8 +47,14 @@
       badge: "湘",
       welcome_note: "长沙话采用维基词典湘语拼音，声调数字：1 阴平(33) · 2 阳平(13) · 3 上声(41) · 4 阴去(45) · 5 阳去(21) · 6 入声(24)。学习记录只保存在本机。",
     }),
+    xa: Object.assign({}, window.XA_DATA, {
+      dialect_id: "xa",
+      name: "西安话",
+      badge: "陕",
+      welcome_note: "西安话采用关中话拼音，声调数字：1 阴平(21) · 2 阳平(24) · 3 上声(53) · 4 去声(44)。学习记录只保存在本机。",
+    }),
   };
-  const DIALECT_LIST = [DIALECTS.sh, DIALECTS.cd, DIALECTS.cs];
+  const DIALECT_LIST = [DIALECTS.sh, DIALECTS.cd, DIALECTS.cs, DIALECTS.xa];
 
   // ---------- storage ----------
   function load() {
@@ -650,6 +656,7 @@
       '<p class="small muted">· 上海话：由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。</p>' +
       '<p class="small muted">· 成都话：由 <a href="https://huggingface.co/ASLP-lab/M5-TTS" rel="noopener">ASLP-lab M5-TTS</a>（<code>chuan</code>）生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。</p>' +
       '<p class="small muted">· 长沙话：由 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" rel="noopener">inclusionAI LLaDA3.0-Live Talker</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。长沙话语音目前为实验性合成，个别词句可能略带普通话口音。</p>' +
+      '<p class="small muted">· 西安话：由 <a href="https://huggingface.co/openbmb/VoxCPM2" rel="noopener">OpenBMB VoxCPM2</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。西安话语音目前为实验性 AI 合成语音，个别字调可能偏向普通话。</p>' +
       '<p class="small muted" style="margin-top:14px">学习进度只保存在本机浏览器中，不需要账号，也不会上传。</p>' +
       '<div class="footer">Judy Builds Apps</div></main>' + tabs("me");
   }

@@ -37,3 +37,8 @@ By Judy Builds Apps.
 
 - 6 节发音入门（6 个声调含入声、n/l 不分与无翘舌、古浊声母清化与 f/h、鼻化韵母）、30 句日常短句（6 个主题）与 5 组双人情景对话。
 - 长沙话音频由 [inclusionAI/LLaDA3.0-Live](https://huggingface.co/inclusionAI/LLaDA3.0-Live) Talker（Apache-2.0）生成，属于实验性 AI 合成语音。
+
+## 西安话课程
+
+- 6 节发音入门（关中话四声 21/24/53/44、第一人称“额”与 ng-/v- 声母、老派 pf/pfh 唇齿音、入声派入与连读变调）、30 句日常短句（6 个主题）与 5 组双人情景对话。
+- 西安话音频由 [OpenBMB VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)（Apache-2.0）本地合成，属于实验性 AI 合成语音。

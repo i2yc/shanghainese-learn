@@ -4211,8 +4211,8 @@ const CD_DATA = {
   ],
   "audio_credit": {
     "label": "AI 合成语音",
-    "source": "ASLP-lab M5-TTS (chuan)",
-    "source_url": "https://huggingface.co/ASLP-lab/M5-TTS",
+    "source": "Fun-CosyVoice3-0.5B-2512",
+    "source_url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
     "license": "Apache-2.0",
     "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
   },

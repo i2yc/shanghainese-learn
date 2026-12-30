@@ -142,7 +142,8 @@
   let player = null;
   function audioUrl(src) {
     if (/^audio\/xa\/.*\.mp3$/.test(src)) return src + "?v=11";
-    return /^audio\/(?:cd\/)?dialogues\/.*\.mp3$/.test(src) ? src + "?v=6" : src;
+    if (/^audio\/cd\/.*\.mp3$/.test(src)) return src + "?v=12";
+    return /^audio\/dialogues\/.*\.mp3$/.test(src) ? src + "?v=6" : src;
   }
   function playClip(src, slow) {
     if (!src) { toast("这段音频暂时无法播放"); return; }
@@ -665,7 +666,7 @@
       '<h2>当前方言</h2>' + dialectSwitcher() +
       '<h2>音频说明</h2><p class="small muted">本应用的发音均为 AI 合成语音，不是真人录音。合成读音可能和课程标注不完全一致，请以可靠的方言录音或母语者发音为准。</p>' +
       '<p class="small muted">· 上海话：由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。</p>' +
-      '<p class="small muted">· 成都话：由 <a href="https://huggingface.co/ASLP-lab/M5-TTS" rel="noopener">ASLP-lab M5-TTS</a>（<code>chuan</code>）生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。</p>' +
+      '<p class="small muted">· 成都话：由 <a href="https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512" rel="noopener">Fun-CosyVoice3</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。参考音色来自 Wikimedia Commons 的 <a href="https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E8%AF%9D_-_%E5%8C%97%E9%A3%8E%E5%92%8C%E5%A4%AA%E9%98%B3.ogg" rel="noopener">成都话 - 北风和太阳</a> 录音（作者 Terfili，<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>）。情景对话中的另一位说话人使用模型默认音色。</p>' +
       '<p class="small muted">· 长沙话：由 <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" rel="noopener">inclusionAI LLaDA3.0-Live Talker</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。长沙话语音目前为实验性合成，个别词句可能略带普通话口音。</p>' +
       '<p class="small muted">· 西安话：由 <a href="https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512" rel="noopener">Fun-CosyVoice3</a> 生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。参考音色来自 Wikimedia Commons 的 <a href="https://commons.wikimedia.org/wiki/File:Zh,_cmn,_zgyu,_D%C3%A0l%C3%AC_Dialect_(Xicheng),_%E7%BB%B4%E5%9F%BA%E7%99%BE%E7%A7%91,_%E8%87%AA%E7%94%B1%E7%9A%84%E7%99%BE%E7%A7%91%E5%85%A8%E4%B9%A6.ogg" rel="noopener">大荔西城话录音</a>（CC0）。西安话语音目前为实验性 AI 合成语音。</p>' +
       '<p class="small muted" style="margin-top:14px">学习进度只保存在本机浏览器中，不需要账号，也不会上传。</p>' +

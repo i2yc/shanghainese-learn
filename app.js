@@ -1,33 +1,78 @@
-/* 上海话入门 — mobile-first web app. All progress stays in localStorage. */
+/* 方言入门 — mobile-first multi-dialect web app (上海话 / 成都话). All progress stays in localStorage. */
 (function () {
   "use strict";
-  const D = window.SH_DATA;
   const L = window.SH_LOGIC;
   const app = document.getElementById("app");
   const toastEl = document.getElementById("toast");
   const modalEl = document.getElementById("modal");
 
-  const PHRASES = D.phrases;
-  const byId = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
-  const LESSONS = D.lessons;
-  const THEMES = D.themes;
+  const SH_LESSON_AUDIO = {
+    "低": "audio/lessons/di1.mp3",
+    "底": "audio/lessons/ti5.mp3",
+    "地": "audio/lessons/di6.mp3",
+    "跌": "audio/lessons/tiq7.mp3",
+    "碟": "audio/lessons/diq8.mp3",
+    "百": "audio/lessons/paq7.mp3",
+    "拔": "audio/lessons/baq8.mp3",
+    "我": "audio/lessons/ngu6.mp3",
+    "谢谢": "audio/lessons/zhia.mp3",
+    "再会": "audio/lessons/tsewe.mp3",
+    "侬好": "audio/lessons/nonhau.mp3",
+    "客气": "audio/lessons/khaqchi.mp3",
+    "饭": "audio/lessons/ve6.mp3"
+  };
+
+  const DIALECTS = {
+    sh: Object.assign({}, window.SH_DATA, {
+      dialect_id: "sh",
+      name: "上海话",
+      badge: "沪",
+      welcome_greeting: "侬好！开始学上海话",
+      welcome_note: "上海话采用吴语学堂拼音，声调数字：1 阴平 · 5 阴去 · 6 阳去 · 7 阴入 · 8 阳入。学习记录只保存在本机。",
+      tone_tag: "标注：单字调",
+      ask_prompt: "用上海话怎么说？",
+      tone_help_lesson: "l2",
+      pinyin_help_lesson: "l1",
+      lesson_audio: SH_LESSON_AUDIO,
+    }),
+    cd: Object.assign({}, window.CD_DATA, {
+      dialect_id: "cd",
+      name: "成都话",
+      badge: "川",
+      welcome_note: "成都话采用维基词典四川话拼音，声调数字：1 阴平(55) · 2 阳平(21) · 3 上声(53) · 4 去声(213)。学习记录只保存在本机。",
+    }),
+  };
+  const DIALECT_LIST = [DIALECTS.sh, DIALECTS.cd];
 
   // ---------- storage ----------
   function load() {
-    try { return L.normalizeState(JSON.parse(localStorage.getItem(L.STORAGE_KEY) || "null")); }
-    catch (e) { return L.defaultState(); }
+    try { return L.normalizeRootState(JSON.parse(localStorage.getItem(L.STORAGE_KEY) || "null")); }
+    catch (e) { return L.defaultRootState(); }
   }
   function save() {
-    try { localStorage.setItem(L.STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(L.STORAGE_KEY, JSON.stringify(rootState)); } catch (e) { /* storage unavailable */ }
   }
-  let state = load();
+  let rootState = load();
+  let dialectId = rootState.activeDialect;
+  let D, PHRASES, byId, LESSONS, THEMES, LESSON_AUDIO, state;
+
+  function syncDialect() {
+    D = DIALECTS[dialectId] || DIALECTS.sh;
+    PHRASES = D.phrases;
+    byId = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
+    LESSONS = D.lessons;
+    THEMES = D.themes;
+    LESSON_AUDIO = D.lesson_audio || {};
+    state = rootState.dialects[dialectId];
+  }
+  syncDialect();
   const today = () => L.dayKey(new Date());
 
   // ---------- navigation ----------
   // view: { name, ...params }
-  let view = state.onboarded ? { name: "home" } : { name: "welcome" };
+  let view = rootState.onboarded ? { name: "home" } : { name: "welcome" };
   let stack = [];
-  const ui = { search: "", filter: "all", openThemes: { t1: true }, drill: null, quiz: null, session: null, summary: null, lessonReturn: null };
+  const ui = { search: "", filter: "all", openThemes: { [THEMES[0].id]: true }, drill: null, quiz: null, session: null, summary: null, lessonReturn: null };
 
   function go(next, opts) {
     if (!(opts && opts.replace)) stack.push(view);
@@ -68,21 +113,11 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1800);
   }
-  const LESSON_AUDIO = {
-    "低": "audio/lessons/di1.mp3",
-    "底": "audio/lessons/ti5.mp3",
-    "地": "audio/lessons/di6.mp3",
-    "跌": "audio/lessons/tiq7.mp3",
-    "碟": "audio/lessons/diq8.mp3",
-    "百": "audio/lessons/paq7.mp3",
-    "拔": "audio/lessons/baq8.mp3",
-    "我": "audio/lessons/ngu6.mp3",
-    "谢谢": "audio/lessons/zhia.mp3",
-    "再会": "audio/lessons/tsewe.mp3",
-    "侬好": "audio/lessons/nonhau.mp3",
-    "客气": "audio/lessons/khaqchi.mp3",
-    "饭": "audio/lessons/ve6.mp3"
-  };
+  function dialectSwitcher() {
+    return '<div class="seg dialect-bar" role="radiogroup" aria-label="选择方言">' +
+      DIALECT_LIST.map((d) => '<button type="button" role="radio" aria-checked="' + (dialectId === d.dialect_id) + '" class="' + (dialectId === d.dialect_id ? "active" : "") + '" data-dialect="' + d.dialect_id + '">' + esc(d.name) + "</button>").join("") +
+      "</div>";
+  }
   let player = null;
   function playClip(src, slow) {
     if (!src) { toast("这段音频暂时无法播放"); return; }
@@ -135,12 +170,13 @@
   function welcome() {
     const g = state.settings.dailyGoal;
     return '<main class="screen"><div class="welcome">' +
-      '<div class="hero"><div class="logo" aria-hidden="true">沪</div><h1>侬好！开始学上海话</h1>' +
-      '<p class="muted">适合会说普通话的学习者</p><p class="muted">每天10分钟，从发音学到日常对话</p></div>' +
+      '<div class="hero"><div class="logo" aria-hidden="true">' + esc(D.badge) + '</div><h1>' + esc(D.welcome_greeting) + '</h1>' +
+      '<p class="muted">方言入门 · 适合会说普通话的学习者</p><p class="muted">每天10分钟，从发音学到日常对话</p></div>' +
+      '<div class="card"><h3>选择方言</h3>' + dialectSwitcher() + "</div>" +
       '<div class="card"><h3>每日新学</h3><div class="seg" role="radiogroup" aria-label="每日新学">' +
       [3, 5, 10].map((n) => '<button type="button" role="radio" aria-checked="' + (g === n) + '" class="' + (g === n ? "active" : "") + '" data-goal="' + n + '">' + n + "句</button>").join("") +
       "</div></div>" +
-      '<div class="card small muted">拼音采用吴语学堂拼音，声调数字：1 阴平 · 5 阴去 · 6 阳去 · 7 阴入 · 8 阳入。学习记录只保存在本机。</div>' +
+      '<div class="card small muted">' + esc(D.welcome_note) + "</div>" +
       '<div class="spacer-flex"></div>' +
       '<button type="button" class="btn primary" data-action="start">开始学习</button>' +
       '<div class="footer">Judy Builds Apps</div></div></main>';
@@ -154,7 +190,8 @@
     const next = nextUnlearned();
     const learned = learnedCount();
     return '<main class="screen has-tabs' + pinyinClass() + '">' +
-      '<div class="row"><div class="grow"><h1>上海话入门</h1></div><span class="pill">今日新学 ' + Math.min(st.newToday, goal) + "/" + goal + (st.newToday > goal ? "+" : "") + "</span></div>" +
+      '<div class="row"><div class="grow"><h1>方言入门</h1><div class="small muted">' + esc(D.name) + '</div></div><span class="pill">今日新学 ' + Math.min(st.newToday, goal) + "/" + goal + (st.newToday > goal ? "+" : "") + "</span></div>" +
+      dialectSwitcher() +
       '<div class="card tint row"><div class="grow"><h3>今日待复习 ' + st.due + ' 张</h3><div class="small muted">' +
       (st.due > 0 ? "先复习，再学新内容" : (st.learned ? "今天没有待复习的内容" : "学完短句后，第二天开始复习")) + "</div></div>" +
       (st.due > 0 ? '<button type="button" class="btn primary small-btn" data-action="start-review">开始复习</button>' : '<button type="button" class="btn secondary small-btn" data-tab="review">查看复习</button>') +
@@ -199,7 +236,7 @@
     const l = LESSONS.find((x) => x.id === id);
     let body = '<p>' + esc(l.intro) + "</p>";
     if (l.tones) {
-      body += '<h2>上海话</h2><table class="tbl"><thead><tr><th>声调</th><th>音高</th><th>调形</th><th>例字</th></tr></thead><tbody>' +
+      body += '<h2>' + esc(D.name) + '</h2><table class="tbl"><thead><tr><th>声调</th><th>音高</th><th>调形</th><th>例字</th></tr></thead><tbody>' +
         l.tones.map((t) => "<tr><td><span class=\"tone-name\">" + t.name + "</span><br><span class=\"small muted\">" + t.num + "</span></td><td>" + pitchSvg(t.pitch, t.num >= 7) + "<br>" + t.pitch + "</td><td>" + t.shape + "</td><td>" + esc(t.example) + "</td></tr>").join("") +
         "</tbody></table>" +
         '<h2>和普通话对比</h2><table class="tbl"><thead><tr><th>上海话</th><th>和普通话的区别</th></tr></thead><tbody>' +
@@ -290,7 +327,7 @@
       }
       list += "</section>";
     });
-    return '<main class="screen has-tabs' + pinyinClass() + '"><h1>日常用语</h1><div class="small muted">已学 ' + learnedCount() + "/30</div>" +
+    return '<main class="screen has-tabs' + pinyinClass() + '"><h1>' + esc(D.name) + ' · 日常用语</h1><div class="small muted">已学 ' + learnedCount() + "/30</div>" + dialectSwitcher() +
       '<div style="margin-top:12px"><input class="search" id="search" type="search" placeholder="搜索上海话、拼音或意思" value="' + esc(ui.search) + '" aria-label="搜索上海话、拼音或意思"></div>' +
       '<div class="chips" role="group" aria-label="筛选">' + [["all", "全部"], ["new", "未学习"], ["learned", "已学习"]].map(([k, t]) =>
         '<button type="button" class="chip' + (ui.filter === k ? " active" : "") + '" data-filter="' + k + '">' + t + "</button>").join("") + "</div>" +
@@ -314,7 +351,7 @@
     const card = state.cards[id];
     return '<main class="screen has-bottom' + pinyinClass() + '">' + topbar(p.theme + " · " + pos + "/" + tp.length) +
       '<div class="card phrase-hero pinyin-host"><div class="big' + (long ? " long" : "") + '">' + esc(p.characters) + "</div>" +
-      '<div class="pinyin-block"><div class="rom">' + esc(p.romanization) + '</div><div><span class="tag">标注：单字调</span></div>' +
+      '<div class="pinyin-block"><div class="rom">' + esc(p.romanization) + '</div><div><span class="tag">' + esc(D.tone_tag) + '</span></div>' +
       '<div class="syllables">' + syl + "</div></div>" +
       '<details class="fold pinyin-block" style="text-align:left"><summary>连读变调</summary><div class="fold-body">' + sandhi + "</div></details>" +
       '<div class="audio-row">' + audioBtn("normal", p.audio.normal_path) + audioBtn("slow", p.audio.normal_path) + '</div><p class="small muted audio-note">AI 合成语音</p></div>' +
@@ -421,7 +458,7 @@
     const total = s.queue.length;
     const front = dir === "sh-to-zh"
       ? '<div class="dir">回忆普通话意思</div><div class="front">' + esc(p.characters) + "</div>" + (state.settings.showPinyin && s.revealed ? "" : "")
-      : '<div class="dir">用上海话怎么说？</div><div class="front zh">' + esc(p.meaning) + "</div>";
+      : '<div class="dir">' + esc(D.ask_prompt) + '</div><div class="front zh">' + esc(p.meaning) + "</div>";
     let backHtml = "";
     if (s.revealed) {
       backHtml = "<hr>" +
@@ -485,7 +522,10 @@
       '<button type="button" class="setting-row" data-action="pinyin-help"><span>拼音说明</span><span class="chev">›</span></button>' +
       '<button type="button" class="setting-row" data-action="reset" style="color:var(--bad)"><span>重置学习进度</span><span class="chev">›</span></button>' +
       "</div>" +
-      '<h2>音频说明</h2><p class="small muted">本应用的发音是 AI 合成语音，由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，不是真人录音。该模型及其衍生物仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。合成读音可能和课程标注不完全一致，请以可靠的上海话录音或母语者发音为准。</p>' +
+      '<h2>当前方言</h2>' + dialectSwitcher() +
+      '<h2>音频说明</h2><p class="small muted">本应用的发音均为 AI 合成语音，不是真人录音。合成读音可能和课程标注不完全一致，请以可靠的方言录音或母语者发音为准。</p>' +
+      '<p class="small muted">· 上海话：由 <a href="https://huggingface.co/spaces/CjangCjengh/Shanghainese-TTS" rel="noopener">CjangCjengh Shanghainese TTS</a> 生成，仅限非商业使用（<a href="https://github.com/CjangCjengh/TTSModels" rel="noopener">许可说明</a>）。</p>' +
+      '<p class="small muted">· 成都话：由 <a href="https://huggingface.co/ASLP-lab/M5-TTS" rel="noopener">ASLP-lab M5-TTS</a>（<code>chuan</code>）生成，采用 <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache-2.0</a> 许可。</p>' +
       '<p class="small muted" style="margin-top:14px">学习进度只保存在本机浏览器中，不需要账号，也不会上传。</p>' +
       '<div class="footer">Judy Builds Apps</div></main>' + tabs("me");
   }
@@ -528,6 +568,24 @@
     const ds = el.dataset;
 
     if (ds.tab) { tab(ds.tab); return; }
+    if (ds.dialect && DIALECTS[ds.dialect]) {
+      if (ds.dialect !== dialectId) {
+        if (player) { try { player.pause(); } catch (e) { /* ignore */ } player = null; }
+        dialectId = ds.dialect;
+        rootState.activeDialect = dialectId;
+        syncDialect();
+        save();
+        ui.search = ""; ui.filter = "all"; ui.openThemes = { [THEMES[0].id]: true };
+        ui.drill = null; ui.quiz = null; ui.session = null;
+        if (!["welcome", "home", "phrases", "review", "me"].includes(view.name)) {
+          stack = [];
+          view = { name: "home" };
+        }
+        render();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
     if (ds.goal) { state.settings.dailyGoal = Number(ds.goal); save(); render(); return; }
     if (ds.lesson && !ds.action) {
       go({ name: "lesson", id: ds.lesson });
@@ -578,7 +636,7 @@
         break;
       }
       case "start":
-        state.onboarded = true; save(); stack = []; view = { name: "home" }; render(); break;
+        rootState.onboarded = true; state.onboarded = true; save(); stack = []; view = { name: "home" }; render(); break;
       case "back":
         if (view.name === "drill") { back({ name: "lesson", id: ui.drill.lessonId }); break; }
         back(view.name === "detail" ? { name: "phrases" } : { name: "home" });
@@ -612,7 +670,7 @@
         else { startQuiz(p.theme_id); go({ name: "quiz" }); }
         break;
       }
-      case "tone-help": go({ name: "lesson", id: "l2" }); break;
+      case "tone-help": go({ name: "lesson", id: D.tone_help_lesson }); break;
       case "next-quiz": {
         const z = ui.quiz;
         if (z.index + 1 >= z.questions.length) {
@@ -641,14 +699,16 @@
       case "reveal": ui.session.revealed = true; render(); break;
       case "exit-review": ui.session = null; stack = []; view = { name: "review" }; render(); window.scrollTo(0, 0); break;
       case "toggle-pinyin": state.settings.showPinyin = !state.settings.showPinyin; save(); render(); break;
-      case "pinyin-help": go({ name: "lesson", id: "l1" }); break;
+      case "pinyin-help": go({ name: "lesson", id: D.pinyin_help_lesson }); break;
       case "reset":
         confirmDialog("确定要清除所有学习记录吗？", "重置", () => {
-          state = L.defaultState();
+          rootState = L.defaultRootState();
+          dialectId = rootState.activeDialect;
+          syncDialect();
           save();
           stack = [];
           view = { name: "welcome" };
-          ui.search = ""; ui.filter = "all"; ui.openThemes = { t1: true };
+          ui.search = ""; ui.filter = "all"; ui.openThemes = { [THEMES[0].id]: true };
           render();
         });
         break;
@@ -658,5 +718,5 @@
   modalEl.addEventListener("click", (ev) => { if (ev.target === modalEl) modalEl.hidden = true; });
 
   render();
-  window.SH_APP = { getState: () => state, reload: () => { state = load(); render(); }, getView: () => view };
+  window.SH_APP = { getState: () => state, getRootState: () => rootState, getDialect: () => dialectId, reload: () => { rootState = load(); dialectId = rootState.activeDialect; syncDialect(); render(); }, getView: () => view };
 })();

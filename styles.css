@@ -242,3 +242,5 @@ table.tbl tr:last-child td { border-bottom: 0; }
 
 .listen-box { display: flex; gap: 10px; margin: 10px 0 14px; }
 .audio-note { text-align: center; margin: 0 0 4px; }
+
+.dialect-bar { margin: 10px 0 14px; grid-template-columns: repeat(2, 1fr); }

@@ -8,6 +8,7 @@
   const GRADE_LABELS = { forgot: "忘记了", hard: "有点难", good: "记得", easy: "很熟" };
   const BATCH_SIZE = 20;
   const STORAGE_KEY = "shanghainese-learn-v1";
+  const DIALECT_IDS = ["sh", "cd"];
 
   function pad(n) { return String(n).padStart(2, "0"); }
 
@@ -62,6 +63,38 @@
     }
     if (Array.isArray(raw.activityDays)) s.activityDays = raw.activityDays.filter((d) => parseDay(d));
     return s;
+  }
+
+  function defaultRootState() {
+    return {
+      version: 2,
+      activeDialect: "sh",
+      onboarded: false,
+      dialects: {
+        sh: defaultState(),
+        cd: defaultState(),
+      },
+    };
+  }
+
+  function normalizeRootState(raw) {
+    const r = defaultRootState();
+    if (!raw || typeof raw !== "object") return r;
+    if (raw.version === 2 && raw.dialects && typeof raw.dialects === "object") {
+      if (DIALECT_IDS.includes(raw.activeDialect)) r.activeDialect = raw.activeDialect;
+      for (const id of DIALECT_IDS) r.dialects[id] = normalizeState(raw.dialects[id]);
+      r.onboarded = !!(raw.onboarded || r.dialects.sh.onboarded || r.dialects.cd.onboarded);
+      return r;
+    }
+    // Migrate legacy v1 single-dialect Shanghainese state without losing any progress.
+    const sh = normalizeState(raw);
+    const cd = defaultState();
+    cd.settings = { dailyGoal: sh.settings.dailyGoal, showPinyin: sh.settings.showPinyin };
+    r.activeDialect = "sh";
+    r.onboarded = sh.onboarded;
+    r.dialects.sh = sh;
+    r.dialects.cd = cd;
+    return r;
   }
 
   function markActivity(state, today) {
@@ -220,9 +253,9 @@
   function sessionDone(session) { return session.index >= session.queue.length; }
 
   const api = {
-    INTERVALS, GRADES, GRADE_LABELS, BATCH_SIZE, STORAGE_KEY,
+    INTERVALS, GRADES, GRADE_LABELS, BATCH_SIZE, STORAGE_KEY, DIALECT_IDS,
     dayKey, parseDay, addDays, daysBetween,
-    defaultState, normalizeState, markActivity, learnPhrase,
+    defaultState, normalizeState, defaultRootState, normalizeRootState, markActivity, learnPhrase,
     nextBox, previewGrade, gradeCard, isDue, dueCards, dueTomorrow, directionFor,
     isMastered, boxCounts, stats, newLearnedOn, streak,
     buildSession, buildPractice, answerSession, sessionDone,
